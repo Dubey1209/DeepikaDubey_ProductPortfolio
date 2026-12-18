@@ -1784,7 +1784,7 @@
       [DOWNCAST, 'you didn’t even wave goodbye…'],
       [HOPEFUL, 'bookmark me? so you can come back?'],
       [BRAVE, 'go, go. I’ll be fine. I have my earrings.'],
-      [PLEAD, 'wait — did my earrings not win you over?'],
+      [PLEAD, 'wait… did my earrings not win you over?'],
       'I refreshed my work for you… not that you’d know',
       [SULK, 'leaving already? we were just getting to the good part'],
       [HOPEFUL, 'come back when you have fifteen minutes. I’ll be here'],
@@ -2271,7 +2271,7 @@
 
   // Copying text from the page, and coming back to the tab.
   var COPIED = { face: STARRY, lines: ['copying my lines? I’m flattered', [SMUG, 'ctrl+c? excellent taste'], [GRIN, 'ooh, quote me on that'], [WINK, 'credit the author, okay?'], 'copy-paste is a valid design pattern'] };
-  var WELCOME_BACK = { face: GRIN, lines: ['oh, you’re back!', [PUPPY, 'missed you. kidding. a little'], [WINK, 'welcome back! I kept your seat warm'], 'hey! I knew you’d come back', [SMUG, 'other tab was boring, right?'], [GRIN, 'back already? the bounce rate thanks you'], [SHY, 'oh. it’s you. hi. I mean — welcome back'], 'back already? I was hoping you would be', [WINK, 'you came back. this is my favourite plot twist'], [LOVE, 'returning visitor energy: the rarest and best kind']] };
+  var WELCOME_BACK = { face: GRIN, lines: ['oh, you’re back!', [PUPPY, 'missed you. kidding. a little'], [WINK, 'welcome back! I kept your seat warm'], 'hey! I knew you’d come back', [SMUG, 'other tab was boring, right?'], [GRIN, 'back already? the bounce rate thanks you'], [SHY, 'oh. it’s you. hi. I mean… welcome back'], 'back already? I was hoping you would be', [WINK, 'you came back. this is my favourite plot twist'], [LOVE, 'returning visitor energy: the rarest and best kind']] };
 
   document.addEventListener('copy', function () {
     if (!visible || reacting >= 0) return;

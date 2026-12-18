@@ -636,7 +636,7 @@
       label = 'Chapter ' + ch.num + ' · ' + ch.title;
     }
     // Numbered like the folios printed on the pages: the cover is unnumbered.
-    status.textContent = at > 0 ? label + ' — page ' + at + ' of ' + (flip.getPageCount() - 1) : label;
+    status.textContent = at > 0 ? label + ', page ' + at + ' of ' + (flip.getPageCount() - 1) : label;
   }
 
   function stopAuto() {

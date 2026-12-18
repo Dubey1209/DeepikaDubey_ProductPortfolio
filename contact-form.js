@@ -180,8 +180,8 @@
         };
         const failed = function () {
           if (text) text.textContent = 'Copy failed';
-          btn.setAttribute('aria-label', 'Copy failed — please copy manually');
-          btn.title = 'Copy failed — please copy manually';
+          btn.setAttribute('aria-label', 'Copy failed. Please copy manually.');
+          btn.title = 'Copy failed. Please copy manually.';
           clearTimeout(reset);
           reset = setTimeout(function () {
             if (text) text.textContent = 'Copy';
