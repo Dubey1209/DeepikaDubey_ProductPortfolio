@@ -130,9 +130,9 @@ a {
 .btn-primary,
 .btn-outline {
   transition:
-    transform 0.22s ease,
-    box-shadow 0.22s ease,
-    filter 0.22s ease;
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    filter 0.3s ease;
 }
 
 .btn:active,
@@ -229,8 +229,8 @@ body.dark-theme .theme-toggle-btn:focus-visible {
 .projects-section .project-card,
 .case-studies-section .project-card {
   transition:
-    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.45s ease;
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Project cards: same category colour on every card.
@@ -2002,7 +2002,7 @@ html.atelier .atelier-skill-card {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
 }
 
 html.atelier .atelier-skill-card:hover {
@@ -2103,7 +2103,7 @@ html.atelier .atelier-cert-sheet {
   box-shadow: 7px 9px 0 var(--ink);
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
 }
 
 html.atelier .atelier-cert-sheet img {
@@ -6367,8 +6367,8 @@ html.atelier .fun-facts-section .atelier-notes {
 
 html.atelier .fun-facts-section .atelier-note {
   rotate: var(--note-tilt, 0deg);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease,
-    rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, border-color 0.35s ease,
+    rotate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html.atelier .fun-facts-section .atelier-note:nth-child(1) { --tape-x: 9%; --tape-r: -5deg; }
@@ -8339,7 +8339,7 @@ html.atelier .cr {
     radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--h) 9%, transparent), transparent 55%),
     var(--card);
   color: var(--ink);
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease,
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease,
     box-shadow 0.45s ease, opacity 0.4s ease;
 }
 

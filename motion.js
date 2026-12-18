@@ -21,8 +21,8 @@
       // On the bar itself: a custom property on <html> restyled all ~1500
       // elements every scroll frame (about 10ms of a 16ms frame).
       progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
-      if (y > 90 && y > lastY + 6) document.body.classList.add('nav-away');
-      else if (y < lastY - 6 || y < 48) document.body.classList.remove('nav-away');
+      if (y > 120 && y > lastY + 10) document.body.classList.add('nav-away');
+      else if (y < lastY - 12 || y < 60) document.body.classList.remove('nav-away');
       lastY = y;
       ticking = false;
     });
@@ -460,9 +460,9 @@
             rotationY: 0,
             scale: 1,
             skewX: 0,
-            duration: Math.min(opts.duration || 0.9, 0.95),
-            delay: Math.min(i * (opts.stagger || 0.08), 0.3),
-            ease: opts.ease || 'expo.out',
+            duration: Math.min(opts.duration || 1.05, 1.1),
+            delay: Math.min(i * (opts.stagger || 0.07), 0.28),
+            ease: opts.ease || 'power4.out',
             overwrite: 'auto',
             onComplete: function () { clearT(el); }
           });
@@ -495,7 +495,7 @@
           rotationX: 0,
           duration: 0.9,
           stagger: 0.045,
-          ease: 'expo.out'
+          ease: 'power4.out'
         });
         setTimeout(function () { g.set(bits, { clearProps: 'transform' }); }, 4500);
       });
@@ -541,7 +541,7 @@
 
     fly(document.querySelectorAll('#design-projects .project-card'), function (el, i) {
       return { y: 52, rotation: i % 2 ? 5 : -5, scale: 0.95 };
-    }, { duration: 1.22, stagger: 0.1, ease: 'expo.out' });
+    }, { duration: 1.22, stagger: 0.1, ease: 'power4.out' });
 
     fly(document.querySelectorAll('#technical-projects .project-card'), function () {
       return { x: -44, y: 16 };
@@ -555,7 +555,7 @@
       whenSeen(card, 'top 96%', function () {
         g.fromTo(card, { y: 28 }, {
           y: 0,
-          duration: 0.85, delay: Math.min(i * 0.08, 0.3), ease: 'expo.out',
+          duration: 0.85, delay: Math.min(i * 0.07, 0.28), ease: 'power4.out',
           onComplete: function () { clearT(card); }
         });
         var tags = card.querySelectorAll('.atelier-skill-tags li');
@@ -571,7 +571,7 @@
 
     fly(document.querySelectorAll('.atelier-cert-gallery'), function () {
       return { y: 70, scale: 0.92, rotation: -4 };
-    }, { duration: 1.45, ease: 'expo.out' });
+    }, { duration: 1.45, ease: 'power4.out' });
 
     fly(document.querySelectorAll('.atelier-edu-main'), function () {
       return { x: -48, y: 24 };
@@ -593,7 +593,7 @@
       whenSeen(row, 'top 96%', function () {
         g.fromTo(row, { x: -70, y: 18 }, {
           x: 0, y: 0,
-          duration: 0.9, delay: Math.min(i * 0.08, 0.3), ease: 'expo.out',
+          duration: 0.9, delay: Math.min(i * 0.07, 0.28), ease: 'power4.out',
           onComplete: function () { clearT(row); }
         });
         var line = row.querySelector('.atelier-exp-leader');
@@ -614,7 +614,7 @@
 
     fly(document.querySelectorAll('.fun-facts-section .atelier-note'), function (el, i) {
       return { y: 28, rotation: i % 2 ? 2 : -2 };
-    }, { stagger: 0.1, duration: 1.1, ease: 'expo.out' });
+    }, { stagger: 0.1, duration: 1.1, ease: 'power4.out' });
 
     fly(document.querySelectorAll('.atelier-contact-copy'), function () {
       return { x: -50, y: 20 };
@@ -638,7 +638,7 @@
           trigger: '.home-section',
           start: 'top top',
           end: 'bottom top',
-          scrub: 1.4
+          scrub: 2.2
         }
       });
     }
@@ -822,7 +822,13 @@
     html.dataset.fxLenis = '1';
     // lerp rather than a fixed 1.25s glide: the page answers the wheel at
     // once and eases out, instead of trailing it.
-    var lenis = new LenisCtor({ lerp: 0.14, smoothWheel: true, wheelMultiplier: 1 });
+    var lenis = new LenisCtor({
+      lerp: 0.075,
+      smoothWheel: true,
+      wheelMultiplier: 0.85,
+      touchMultiplier: 1.8,
+      infinite: false,
+    });
     // Dialogs pause it, so the page doesn't glide along behind them.
     window.atelierLenis = lenis;
     var ST = window.ScrollTrigger;

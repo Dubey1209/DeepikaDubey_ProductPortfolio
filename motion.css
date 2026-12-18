@@ -150,10 +150,10 @@ html.has-fx-cursor.fx-press .fx-orbit {
   background: radial-gradient(circle, color-mix(in srgb, var(--spin, #c45c26) 26%, transparent) 0%, transparent 68%);
   opacity: 0;
   will-change: transform;
-  transition: width 0.45s cubic-bezier(0.34, 1.4, 0.5, 1),
-    height 0.45s cubic-bezier(0.34, 1.4, 0.5, 1),
-    margin 0.45s cubic-bezier(0.34, 1.4, 0.5, 1),
-    opacity 0.25s ease;
+  transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    margin 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease;
 }
 
 html.has-fx-cursor.fx-on .fx-cursor-ball {
@@ -638,7 +638,7 @@ html.atelier .fx-fill:focus-visible::before {
 
 /* —— Spotlight, footer, nav —— */
 html.atelier .navbar {
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s ease, border-color 0.5s ease !important;
 }
 
 html.atelier body.nav-away .navbar {
