@@ -4324,12 +4324,20 @@ html.atelier body {
 }
 
 html.atelier .portfolio-lock {
-  background: var(--paper) !important;
-  background-image: none !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--paper);
+  background-image: radial-gradient(ellipse 80% 60% at 30% 60%, color-mix(in srgb, var(--spin) 6%, transparent), transparent 70%);
   color: var(--ink);
   padding: max(4.2rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
   align-items: flex-start !important;
   overflow-y: auto !important;
+}
+
+html.atelier body.dark-theme .portfolio-lock {
+  background-image: radial-gradient(ellipse 80% 60% at 30% 60%, color-mix(in srgb, var(--spin) 4%, transparent), transparent 70%) !important;
 }
 
 html.atelier .portfolio-lock .atelier-gate {
@@ -4343,8 +4351,9 @@ html.atelier .lock-scene {
   display: grid;
   grid-template-columns: auto minmax(0, 27rem);
   align-items: center;
-  gap: clamp(3rem, 8vw, 7rem);
+  gap: clamp(4rem, 10vw, 9rem);
   margin: auto;
+  max-width: 68rem;
 }
 
 /* The porch: a front door with a round window she looks out of, a brass
@@ -4355,26 +4364,26 @@ html.atelier .lock-porch {
   --brass: #d9a441;
   --light: #ffd98a;
   position: relative;
-  width: 15.5rem;
+  width: 14rem;
   padding-bottom: 1.6rem;
+  filter: drop-shadow(0 12px 32px color-mix(in srgb, var(--spin) 18%, transparent));
   animation: lockRise 0.9s var(--ease-out) both;
 }
 
 html.atelier body.dark-theme .lock-porch {
-  --door: #9c4719;
-  --door-deep: #6f3010;
+  --door: #8c3f15;
+  --door-deep: #612c0e;
 }
 
 html.atelier .lock-frame {
   position: relative;
   aspect-ratio: 5 / 8;
-  padding: 0.55rem 0.55rem 0;
+  padding: 0.4rem 0.4rem 0;
   border: 1.5px solid var(--ink);
-  border-bottom: 0;
+  border-bottom: none;
   border-radius: 999px 999px 0 0;
-  background:
-    radial-gradient(80% 60% at 50% 70%, #fff4d6, var(--light) 45%, color-mix(in srgb, var(--light) 60%, var(--door)) 100%);
-  box-shadow: 9px 0 0 var(--ink);
+  background: none;
+  box-shadow: none;
   perspective: 900px;
 }
 
@@ -4586,6 +4595,18 @@ html.atelier .lock-frame::after {
   opacity: calc(0.25 + var(--glow) * 0.75);
   transition: opacity 0.5s ease;
   filter: blur(2px);
+}
+
+html.atelier .lock-porch::after {
+  content: '';
+  position: absolute;
+  bottom: 1.4rem;
+  left: 5%;
+  right: 5%;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+  filter: blur(6px);
 }
 
 /* Wall lantern: cap, glass and a flame that lights up for a name. */
@@ -5017,10 +5038,10 @@ html.atelier .lock-knock {
   top: 8%;
   right: calc(100% + 0.5rem);
   font-family: var(--serif);
-  font-size: 1rem;
+  font-size: 0.85rem;
   font-style: italic;
   white-space: nowrap;
-  color: var(--spin);
+  color: var(--muted);
   rotate: -8deg;
   opacity: 0;
   pointer-events: none;
@@ -5258,9 +5279,9 @@ html.atelier .lock-glow {
   z-index: 0;
   pointer-events: none;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--spin) 26%, transparent), color-mix(in srgb, var(--spin) 9%, transparent) 55%, transparent);
-  opacity: calc(0.28 + var(--glow) * 0.72);
+  opacity: calc(0.08 + var(--glow) * 0.18);
   transition: opacity 0.6s ease;
-  animation: lockBreathe 6s ease-in-out infinite;
+  animation: none;
 }
 
 @keyframes lockBreathe {
@@ -5285,95 +5306,100 @@ html.atelier .lock-content > .unlock-form { animation-delay: 0.68s; }
 html.atelier .lock-stop {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 1.1rem !important;
-  font-family: var(--serif);
-  font-size: 0.98rem;
-  font-style: italic;
+  gap: 0.5rem;
+  margin: 0 0 1.4rem !important;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   color: var(--muted) !important;
+  opacity: 0.75;
 }
 
 html.atelier .lock-stop span {
-  padding: 0.22rem 0.6rem 0.26rem;
-  border: 1.5px solid var(--ink);
+  padding: 0.18rem 0.55rem 0.22rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
   border-radius: 999px;
   font-family: var(--sans);
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   font-style: normal;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ink);
-  background: color-mix(in srgb, var(--spin) 18%, transparent);
+  color: var(--muted);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
 }
 
 /* The name field matches the site's other fields: accent label, rounded
    paper input, ink border once it has focus. */
 html.atelier .portfolio-lock .lock-field .lock-input-label {
   display: block;
-  margin: 0 0 0.5rem !important;
-  font-size: 0.72rem !important;
+  margin: 0 0 0.6rem !important;
+  font-size: 0.65rem !important;
   font-weight: 600;
-  letter-spacing: 0.12em !important;
+  letter-spacing: 0.2em !important;
   text-transform: uppercase;
-  color: var(--accent) !important;
+  color: color-mix(in srgb, var(--muted) 80%, transparent) !important;
 }
 
 html.atelier .portfolio-lock .lock-owner {
   display: block;
-  margin: 0.9rem auto 0;
+  margin: 1.4rem auto 0;
   padding: 0.2rem 0.4rem;
   border: 0;
   background: none;
   font-family: var(--serif);
   font-style: italic;
-  font-size: 0.82rem;
-  color: var(--ink-soft, currentColor);
-  opacity: 0.55;
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  opacity: 0.4;
+  text-decoration: none;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  transition: opacity 0.25s ease, color 0.25s ease;
+  transition: opacity 0.25s ease;
 }
 
 html.atelier .portfolio-lock .lock-owner:hover,
 html.atelier .portfolio-lock .lock-owner:focus-visible,
 html.atelier .portfolio-lock .lock-owner[aria-pressed="true"] {
-  opacity: 1;
-  color: var(--accent);
+  opacity: 0.9;
+  color: var(--ink);
 }
 
 html.atelier .portfolio-lock .lock-field #visitor-name {
   display: block;
   width: 100%;
-  padding: 0.8rem 1rem !important;
-  border: 1.5px solid var(--line) !important;
-  border-radius: 0.85rem !important;
-  background: var(--card) !important;
-  font-family: var(--sans) !important;
-  font-size: 1.05rem !important;
-  font-style: normal;
-  font-weight: 500;
+  padding: 0.65rem 0 0.75rem !important;
+  border: 0 !important;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font-family: var(--serif) !important;
+  font-size: 1.5rem !important;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   color: var(--ink) !important;
   caret-color: var(--spin);
   box-shadow: none !important;
-  transition: border-color 0.25s, box-shadow 0.3s;
+  transition: border-color 0.3s ease;
 }
 
 html.atelier .portfolio-lock .lock-field #visitor-name::placeholder {
-  font-style: normal;
-  color: var(--muted) !important;
+  font-style: italic;
+  color: color-mix(in srgb, var(--muted) 70%, transparent) !important;
   opacity: 0.8;
 }
 
 html.atelier .portfolio-lock .lock-field #visitor-name:focus {
-  border-color: var(--ink) !important;
-  box-shadow: var(--shadow-sm) !important;
+  border-bottom-color: var(--ink) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
 }
 
 html.atelier .portfolio-lock .unlock-form {
   display: grid;
-  gap: 1.1rem;
+  gap: 0;
 }
 
 @keyframes lockRise {
@@ -5440,8 +5466,8 @@ html.atelier .lock-mast .logo {
 }
 
 html.atelier .atelier-gate {
-  width: min(100%, 27rem) !important;
-  max-width: 27rem;
+  width: min(100%, 24rem) !important;
+  max-width: 24rem;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -5465,11 +5491,11 @@ html.atelier .lock-content {
 
 html.atelier .lock-title {
   font-family: var(--serif) !important;
-  font-size: clamp(2.6rem, 6vw, 3.8rem) !important;
+  font-size: clamp(2.8rem, 6.5vw, 4.2rem) !important;
   font-weight: 600 !important;
-  line-height: 0.94 !important;
-  letter-spacing: -0.04em;
-  margin: 0 0 1.15rem !important;
+  line-height: 0.9 !important;
+  letter-spacing: -0.05em;
+  margin: 0 0 1.4rem !important;
   max-width: 10ch;
   text-align: left !important;
   color: var(--ink) !important;
@@ -5501,7 +5527,7 @@ html.atelier .lock-ink-line {
 html.atelier .lock-ink-line path {
   fill: none;
   stroke: var(--accent);
-  stroke-width: 3;
+  stroke-width: 2.5;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
   stroke-dasharray: 140;
@@ -5532,45 +5558,50 @@ html.atelier .portfolio-lock .unlock-form.has-name .unlock-btn:hover .btn-arrow 
 }
 
 html.atelier .portfolio-lock .unlock-form.has-name .unlock-btn:not(:hover) {
+  border-color: var(--ink) !important;
   background: var(--ink) !important;
   color: var(--paper) !important;
 }
 
 html.atelier .lock-subtitle {
-  font-size: 1.12rem !important;
+  font-size: 1rem !important;
+  line-height: 1.6;
   color: var(--muted) !important;
-  max-width: 22rem;
-  margin: 0 0 2.1rem !important;
-  opacity: 1 !important;
-  line-height: 1.55;
+  opacity: 0.6 !important;
+  margin: 0 0 2.4rem !important;
+  font-weight: 400;
+  max-width: 20rem;
   text-wrap: pretty;
 }
 
 html.atelier .unlock-form {
-  gap: 1.25rem;
+  gap: 0;
 }
 
 html.atelier .lock-input-label {
-  font-size: 0.72rem !important;
-  letter-spacing: 0.16em !important;
-  text-transform: uppercase;
+  font-size: 0.65rem !important;
   font-weight: 600;
-  color: var(--accent) !important;
-  margin-bottom: 0.45rem !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--muted) 80%, transparent) !important;
+  margin-bottom: 0.6rem !important;
 }
 
 html.atelier .portfolio-lock .form-group input,
 html.atelier .portfolio-lock #visitor-name {
   width: 100%;
-  padding: 0.55rem 0 0.7rem !important;
+  padding: 0.65rem 0 0.75rem !important;
   background: transparent !important;
   border: 0 !important;
-  border-bottom: 1.5px solid var(--ink) !important;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent) !important;
   border-radius: 0 !important;
   color: var(--ink) !important;
   font-family: var(--serif) !important;
-  font-size: 1.35rem !important;
+  font-size: 1.5rem !important;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   box-shadow: none !important;
+  transition: border-color 0.3s ease;
 }
 
 html.atelier .portfolio-lock .form-group input::placeholder,
@@ -5581,32 +5612,34 @@ html.atelier .portfolio-lock #visitor-name::placeholder {
 
 html.atelier .portfolio-lock .form-group input:focus,
 html.atelier .portfolio-lock #visitor-name:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-bottom-color: var(--accent) !important;
-  background: transparent !important;
+  border-bottom-color: var(--ink) !important;
+  outline: none !important;
   box-shadow: none !important;
+  background: transparent !important;
 }
 
 html.atelier .portfolio-lock .unlock-btn {
-  margin-top: 0.4rem;
+  margin-top: 1.1rem;
   width: 100%;
   border-radius: 999px !important;
-  border: 1.5px solid var(--ink) !important;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent) !important;
   background: transparent !important;
   color: var(--ink) !important;
+  opacity: 0.7;
   font-family: var(--sans) !important;
-  font-size: 0.95rem !important;
-  font-weight: 600 !important;
-  padding: 0.78rem 1.4rem !important;
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  padding: 0.85rem 1.4rem !important;
   box-shadow: none !important;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.06em;
+  transition: border-color 0.35s ease, background 0.35s ease, color 0.35s ease, transform 0.3s var(--ease-out);
 }
 
 html.atelier .portfolio-lock .unlock-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--ink) !important;
   background: var(--ink) !important;
   color: var(--paper) !important;
-  transform: translateY(-2px);
 }
 
 html.atelier .portfolio-lock .unlock-btn:disabled {
