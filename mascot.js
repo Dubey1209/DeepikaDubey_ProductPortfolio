@@ -1475,6 +1475,22 @@
       [CONFUSED, 'why is the loading spinner always so confident?'],
       [EXCITED, 'new notebook, new ideas, who dis'],
       'if users keep asking, the UI is answering badly',
+      'hmm… am I the main character? asking for a friend',
+      [WINK, 'you’ve been here a while. I like that about you'],
+      'whether dark mode counts as a personality',
+      [SHY, 'don’t mind me, just being quietly impressive'],
+      'what if the error message was actually kind?',
+      [LOVE, 'a good brief is a love letter to the user'],
+      'hmm… would I hire me? yes. immediately.',
+      [PLAYFUL, 'my Figma file has more layers than my feelings'],
+      'the best feature I ever killed: a whole checkout step',
+      [WINK, 'you’re still here. that’s very good for my ego'],
+      'hmm, what’s the job-to-be-done of a nap?',
+      [GIGGLE, 'I once wrote a PRD for my morning routine'],
+      'thinking about the user who never reads the tooltip',
+      [SMUG, 'my commit messages are actual sentences. you’re welcome'],
+      'what if we shipped delight before the feature?',
+      [SHY, 'hypothetically… what do you think of me so far?'],
     ],
   };
 
@@ -1613,6 +1629,9 @@
         'morning standup energy: activated',
         [EXCITED, 'early visitor! you get the first fun fact'],
         'mornings are for deep work. and snacks.',
+        [SHY, 'you caught me before I’m fully awake. bold.'],
+        'morning people and I have a complicated relationship',
+        [WINK, 'early bird gets the best case studies'],
       ],
     },
     afternoon: {
@@ -1625,6 +1644,9 @@
         [SMUG, 'lunch break portfolio scroll? I respect it'],
         'afternoon brain: half roadmap, half samosa',
         [PUPPY, 'is it snack o’clock yet? please say yes'],
+        [WINK, 'afternoon visitor: the most underrated kind'],
+        '3pm thoughts: what if I just redesigned everything',
+        [SHY, 'you came by right when I needed the company'],
       ],
     },
     evening: {
@@ -1636,6 +1658,9 @@
         [SLEEPY, 'evening me: thinking about dinner, mostly'],
         [HOPEFUL, 'end of the day, and you chose to visit me'],
         'sunset mode: calm mind, open tabs',
+        [WINK, 'evening light and good portfolios go together'],
+        [SHY, 'this time of day makes everything feel a bit softer'],
+        'winding down, but not before you read one case study',
       ],
     },
     night: {
@@ -1649,6 +1674,9 @@
         'late night scroll? dark mode is on your side',
         [SLEEPY, '*yawn* …I’m awake. I’m always awake.'],
         [LOVE, 'a night-time visitor! cosy.'],
+        [SHY, 'it’s late. this feels almost secret.'],
+        'night-time visitors feel like finding a hidden level',
+        [WINK, 'the best decisions are made after midnight. allegedly'],
       ],
     },
     weekend: {
@@ -1660,6 +1688,9 @@
         'weekend plan: hair oil, a long nap, maybe a side project',
         [EXCITED, 'weekend visitor! you get bonus cuteness'],
         [SLEEPY, 'weekends are for sleeping in. I’m doing it right now'],
+        [SHY, 'you chose a portfolio over a nap. I’m honoured'],
+        'weekends are for the people who actually read about me',
+        [WINK, 'bonus weekend message: you have excellent taste'],
       ],
     },
   };
@@ -1751,6 +1782,11 @@
       [DOWNCAST, 'you didn’t even wave goodbye…'],
       [HOPEFUL, 'bookmark me? so you can come back?'],
       [BRAVE, 'go, go. I’ll be fine. I have my earrings.'],
+      [PLEAD, 'wait — did my earrings not win you over?'],
+      'I refreshed my work for you… not that you’d know',
+      [SULK, 'leaving already? we were just getting to the good part'],
+      [HOPEFUL, 'come back when you have fifteen minutes. I’ll be here'],
+      [DRAMA_POUT, 'you didn’t even poke my nose. not once.'],
     ],
   };
 
@@ -2233,7 +2269,7 @@
 
   // Copying text from the page, and coming back to the tab.
   var COPIED = { face: STARRY, lines: ['copying my lines? I’m flattered', [SMUG, 'ctrl+c? excellent taste'], [GRIN, 'ooh, quote me on that'], [WINK, 'credit the author, okay?'], 'copy-paste is a valid design pattern'] };
-  var WELCOME_BACK = { face: GRIN, lines: ['oh, you’re back!', [PUPPY, 'missed you. kidding. a little'], [WINK, 'welcome back! I kept your seat warm'], 'hey! I knew you’d come back', [SMUG, 'other tab was boring, right?'], [GRIN, 'back already? the bounce rate thanks you']] };
+  var WELCOME_BACK = { face: GRIN, lines: ['oh, you’re back!', [PUPPY, 'missed you. kidding. a little'], [WINK, 'welcome back! I kept your seat warm'], 'hey! I knew you’d come back', [SMUG, 'other tab was boring, right?'], [GRIN, 'back already? the bounce rate thanks you'], [SHY, 'oh. it’s you. hi. I mean — welcome back'], 'back already? I was hoping you would be', [WINK, 'you came back. this is my favourite plot twist'], [LOVE, 'returning visitor energy: the rarest and best kind']] };
 
   document.addEventListener('copy', function () {
     if (!visible || reacting >= 0) return;
@@ -2339,6 +2375,14 @@
       [LOVE, 'this cursor and I? we have a thing now'],
       'tip: the Work section is where the good stuff lives',
       [SAD, 'nobody has said hi to me today…'],
+      [WINK, 'still here? we should officially be friends'],
+      'your patience is impressive. I respect it deeply',
+      [SHY, 'I’ve been practicing my “being observed” face'],
+      [PLAYFUL, 'psst… click my nose. go on. I dare you'],
+      'this is the quietest you’ve ever made me feel seen',
+      [LOVE, 'you’re the kind of visitor I make the portfolio for'],
+      [SMUG, 'idling with dignity. it’s a skill.'],
+      'hmm… what are you thinking about right now?',
     ],
   };
 
@@ -2610,6 +2654,10 @@
       [GIGGLE, 'I was dreaming about a bug-free release'],
       'oh! hi! I was… researching sleep. for a feature.',
       [SHY, 'that was a very professional nap, I swear'],
+      [SHY, 'you saw nothing. this was always the plan'],
+      'back! fully operational. what did I miss? everything?',
+      [GIGGLE, 'I was just checking if sleep is a dark pattern'],
+      [WINK, 'nap complete. productivity: restored. probably.'],
     ],
   };
 
