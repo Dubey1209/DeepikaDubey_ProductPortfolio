@@ -366,7 +366,7 @@
         anims.push(incoming.animate([{ opacity: from }, { opacity: 1 }], {
           duration: inSpan * (1 - from),
           delay: through ? ms - inSpan : 0,
-          easing: 'cubic-bezier(0.3, 0, 0.2, 1)',
+          easing: 'cubic-bezier(0.25, 0.1, 0.15, 1)',
           fill: 'backwards',
         }));
       }
@@ -378,7 +378,7 @@
       anims.push(layer.animate([{ opacity: from }, { opacity: 0 }], {
         duration: through ? ms * 0.55 : span,
         delay: incoming && !through ? ms - span : 0,
-        easing: 'cubic-bezier(0.45, 0, 0.6, 1)',
+        easing: 'cubic-bezier(0.4, 0, 0.55, 0.95)',
         fill: 'backwards',
       }));
     });
@@ -403,9 +403,9 @@
   // Expressions are eased in and out slowly enough to read as a feeling
   // passing over her face; at the old 180ms they flickered like a slideshow.
   // Blinks stay quick, as real ones are.
-  var FACE_IN_MS = 440;
-  var FACE_OUT_MS = 640;
-  var TO_FRONT_MS = 460;
+  var FACE_IN_MS = 520;
+  var FACE_OUT_MS = 740;
+  var TO_FRONT_MS = 540;
 
   // Whether the running reaction is one she started herself (idle, a passing
   // mood). Those give way the moment the visitor points somewhere else.
@@ -555,9 +555,9 @@
   lids.style.opacity = '0';
   el.insertBefore(lids, layerB.nextSibling);
 
-  var LID_DOWN_MS = 190;
+  var LID_DOWN_MS = 160;
   var LID_REST_MS = 130;
-  var LID_UP_MS = 420;
+  var LID_UP_MS = 520;
   var BLINK_TOTAL_MS = LID_DOWN_MS + LID_REST_MS + LID_UP_MS;
 
   // Facing front, a blink is sometimes a happy one: eyes closing into a
@@ -640,12 +640,12 @@
   // seven frames, which the eye reads as a cut. Only a turn right across
   // (left to right, up to down) passes through the middle, in two
   // overlapping steps, or both heads showed at once.
-  var TURN_MS = 310;
-  var STEP_MS = 220;
+  var TURN_MS = 380;
+  var STEP_MS = 260;
   // Letting go of an expression to follow the cursor. At TURN_MS the face
   // snapped off (0.86 -> 0.44 between two frames); a feeling fades slower
   // than a glance moves.
-  var LET_GO_MS = 380;
+  var LET_GO_MS = 460;
   var letGoUntil = 0;
 
   function axis(current, v) {
@@ -747,8 +747,8 @@
   // Critically damped: she eases into a lean and settles without the little
   // bounce back an under-damped spring gave, which read as a toy on a spring.
 
-  var STIFFNESS = 38;
-  var DAMPING = 13;
+  var STIFFNESS = 28;
+  var DAMPING = 11;
   var SHIFT_X = 5;
   var SHIFT_Y = 3;
   var TILT = 0.003;
