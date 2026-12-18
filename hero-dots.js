@@ -88,9 +88,15 @@
     var g = measure(span);
     var host = span.parentElement;
     var oy = g.bottom;
-    span.style.transformOrigin = g.cx + 'px ' + oy + 'px';
-
     var G = g.fs * 52;
+    function applyMetrics() {
+      g = measure(span);
+      oy = g.bottom;
+      G = g.fs * 52;
+      span.style.transformOrigin = g.cx + 'px ' + oy + 'px';
+    }
+    applyMetrics();
+
     var y = 0, vy = 0;
     var s = 0, vs = 0;
     var launchAt = 0, launchV = 0;
@@ -146,6 +152,7 @@
         return !still;
       },
       hop: hop,
+      remeasure: applyMetrics,
     };
     bodies.push(body);
 
@@ -156,8 +163,12 @@
 
   // ---- "I’m" : a hanging, swinging apostrophe ---------------------------
   function tag(span) {
-    var g = measure(span);
-    span.style.transformOrigin = g.cx + 'px ' + (g.top + g.fs * 0.02) + 'px';
+    var g;
+    function applyMetrics() {
+      g = measure(span);
+      span.style.transformOrigin = g.cx + 'px ' + (g.top + g.fs * 0.02) + 'px';
+    }
+    applyMetrics();
     var a = 0, va = 0;
 
     var body = {
@@ -174,6 +185,7 @@
         va += w;
         wake();
       },
+      remeasure: applyMetrics,
     };
     bodies.push(body);
 
@@ -199,10 +211,16 @@
 
   // ---- "Deepika." : magnetic jelly dot ----------------------------------
   function jelly(span) {
-    var g = measure(span);
+    var g, cy, reach, pull;
     var host = span.parentElement;
-    var cy = (g.top + g.bottom) / 2;
-    span.style.transformOrigin = g.cx + 'px ' + cy + 'px';
+    function applyMetrics() {
+      g = measure(span);
+      cy = (g.top + g.bottom) / 2;
+      reach = g.fs * 1.1;
+      pull = g.fs * 0.32;
+      span.style.transformOrigin = g.cx + 'px ' + cy + 'px';
+    }
+    applyMetrics();
 
     var x = 0, y = 0, vx = 0, vy = 0;
     var tx = 0, ty = 0;
@@ -225,11 +243,10 @@
         if (still) { x = y = vx = vy = pop = vpop = 0; span.style.transform = ''; }
         return !still;
       },
+      remeasure: applyMetrics,
     };
     bodies.push(body);
 
-    var reach = g.fs * 1.1;
-    var pull = g.fs * 0.32;
     function track(e) {
       var r = host.getBoundingClientRect();
       var hx = r.left + g.cx, hy = r.top + cy;
@@ -282,6 +299,17 @@
       }) : null;
       var j = endDot && endDot.textContent === '.' ? jelly(endDot) : null;
       [heyDot, apos, endDot].forEach(function (s) { if (s) s.classList.add('hd-glyph'); });
+
+      function remeasureAll() {
+        bodies.forEach(function (body) {
+          if (body && body.remeasure) body.remeasure();
+        });
+      }
+      var resizeTimer = 0;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(remeasureAll, 200);
+      });
 
       // Opening beat on every load: the ball takes a big hop, its landing
       // knocks the apostrophe swinging, then the last dot pops and wobbles.

@@ -613,28 +613,6 @@ html.atelier .home-mascot .atelier-mascot-bubble {
   transform-origin: 100% 100%;
 }
 
-html.atelier .home-photo {
-  width: 300px !important;
-  height: 380px !important;
-  border-radius: 1.6rem !important;
-  border: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  object-fit: cover;
-  transform: rotate(-3.5deg) scale(1);
-  transform-origin: center center;
-  box-shadow: var(--shadow) !important;
-  background: var(--card) !important;
-  animation: none !important;
-  cursor: pointer;
-  transition: transform 0.45s ease;
-}
-
-html.atelier .home-photo:hover {
-  transform: rotate(-3.5deg) scale(1.08);
-  filter: none !important;
-}
-
 html.atelier .atelier-label {
   font-size: 0.78rem;
   letter-spacing: 0.18em;
@@ -1075,30 +1053,6 @@ html.atelier .atelier-about-side {
   display: flex;
   flex-direction: column;
   gap: 1.4rem;
-}
-
-html.atelier .atelier-about-frame {
-  margin: 0;
-}
-
-html.atelier .atelier-about-photo {
-  display: block;
-  width: 100%;
-  max-width: 340px;
-  height: 400px;
-  object-fit: cover;
-  object-position: center 18%;
-  border-radius: 1.4rem;
-  border: 0;
-  background: var(--card);
-  box-shadow: var(--shadow);
-  transform: rotate(2.5deg);
-  transform-origin: center center;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-html.atelier .atelier-about-frame:hover .atelier-about-photo {
-  transform: rotate(0.5deg) scale(1.06);
 }
 
 /* The mascot stands on the page by itself: transparent sheets, no card, no
@@ -1967,52 +1921,6 @@ html.atelier .atelier-mascot-word.is-pre {
     transform: none;
     transition: none;
   }
-}
-
-html.atelier .atelier-about-frame figcaption {
-  margin-top: 1rem;
-  padding-left: 0.4rem;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 0.95rem;
-  color: var(--muted);
-}
-
-html.atelier .atelier-about-index {
-  list-style: none;
-  margin: 0.2rem 0 0;
-  padding: 0;
-  max-width: 340px;
-}
-
-html.atelier .atelier-about-index li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.45rem 0;
-  border-top: 1px solid var(--line);
-  font-size: 0.88rem;
-}
-
-html.atelier .atelier-about-index li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-html.atelier .atelier-about-index li > span:first-child {
-  flex: 0 0 auto;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-html.atelier .atelier-about-index li > span:last-child {
-  flex: 0 1 auto;
-  color: var(--ink);
-  font-weight: 500;
-  text-align: right;
 }
 
 html.atelier h2.about-title.atelier-do-lead,
@@ -3349,7 +3257,6 @@ html.atelier .contact-section textarea {
   font-family: var(--sans);
   font-size: 0.95rem;
   box-shadow: none !important;
-  outline: none !important;
 }
 
 html.atelier .contact-section input::placeholder,
@@ -3360,7 +3267,8 @@ html.atelier .contact-section textarea::placeholder {
 
 html.atelier .contact-section input:focus,
 html.atelier .contact-section textarea:focus {
-  outline: none !important;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
   border-color: var(--ink) !important;
   background: var(--paper) !important;
   color: var(--ink) !important;
@@ -3715,8 +3623,6 @@ html.atelier .atelier-note {
     transform: none !important;
   }
 
-  html.atelier .home-photo,
-  html.atelier .atelier-about-photo,
   html.atelier .atelier-essay {
     transition: none !important;
   }
@@ -3725,14 +3631,6 @@ html.atelier .atelier-note {
   html.atelier .atelier-essay:hover,
   html.atelier .atelier-essay:focus-visible {
     transform: none !important;
-  }
-
-  html.atelier .home-photo:hover {
-    transform: rotate(-3.5deg) !important;
-  }
-
-  html.atelier .atelier-about-frame:hover .atelier-about-photo {
-    transform: rotate(2.5deg) !important;
   }
 }
 
@@ -3751,11 +3649,6 @@ html.atelier .atelier-note {
   html.atelier .story-hero-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
-  }
-
-  html.atelier .home-photo {
-    width: 240px !important;
-    height: 300px !important;
   }
 
   html.atelier .home-title {
@@ -4403,7 +4296,6 @@ html.atelier body.dark-theme .story-clock-label,
 html.atelier body.dark-theme .home-subtitle,
 html.atelier body.dark-theme .atelier-about-lede,
 html.atelier body.dark-theme .atelier-about-notes p,
-html.atelier body.dark-theme .atelier-about-frame figcaption,
 html.atelier body.dark-theme .projects-subtitle,
 html.atelier body.dark-theme .atelier-footer-brand p,
 html.atelier body.dark-theme .atelier-footer-bottom,
@@ -4474,6 +4366,11 @@ html.atelier .lock-frame {
 html.atelier .lock-door {
   position: absolute;
   inset: 0.55rem 0.55rem 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  appearance: none;
   border: 1.5px solid var(--ink);
   border-bottom: 0;
   border-radius: 999px 999px 0 0;
@@ -4753,7 +4650,7 @@ html.atelier .lock-plant {
 html.atelier .lock-leaf {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: lockSway 4.2s ease-in-out infinite;
+  animation: lockPlantSway 4.2s ease-in-out infinite;
 }
 
 html.atelier .lock-leaf path:first-child {
@@ -4791,7 +4688,7 @@ html.atelier .lock-pot-rim {
   fill: #c8693a;
 }
 
-@keyframes lockSway {
+@keyframes lockPlantSway {
   0%, 100% { rotate: -2.5deg; }
   50% { rotate: 3deg; }
 }
@@ -4815,9 +4712,16 @@ html.atelier .lock-fx {
   position: absolute;
 }
 
-html.atelier .lock-sky i {
+html.atelier .lock-sky i,
+html.atelier .lock-sky button {
   position: absolute;
   display: block;
+}
+
+html.atelier .lock-sky button {
+  border: 0;
+  padding: 0;
+  appearance: none;
 }
 
 html.atelier .lock-sun {
@@ -5662,7 +5566,8 @@ html.atelier .portfolio-lock #visitor-name::placeholder {
 
 html.atelier .portfolio-lock .form-group input:focus,
 html.atelier .portfolio-lock #visitor-name:focus {
-  outline: none !important;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
   border-bottom-color: var(--accent) !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -5793,19 +5698,9 @@ html.atelier .lock-notification--error {
   html.atelier .atelier-note:hover,
   html.atelier .atelier-edu-stat:hover,
   html.atelier .project-card:nth-child(n):hover,
-  html.atelier .interactive-card:nth-child(n):hover,
-  html.atelier .home-photo:hover,
-  html.atelier .atelier-about-frame:hover .atelier-about-photo {
+  html.atelier .interactive-card:nth-child(n):hover {
     transform: none !important;
     box-shadow: none !important;
-  }
-
-  html.atelier .home-photo:hover {
-    transform: rotate(-3.5deg) !important;
-  }
-
-  html.atelier .atelier-about-frame:hover .atelier-about-photo {
-    transform: rotate(2.5deg) !important;
   }
 }
 
@@ -5862,18 +5757,6 @@ html.atelier .lock-notification--error {
     width: auto !important;
     height: auto !important;
     max-width: none !important;
-  }
-
-  html.atelier .home-container .home-photo {
-    width: 168px !important;
-    height: 214px !important;
-    max-width: 168px !important;
-    margin: 0 auto !important;
-    transform: rotate(-2deg) !important;
-  }
-
-  html.atelier .home-container .home-photo:hover {
-    transform: rotate(-2deg) !important;
   }
 
   html.atelier .home-title {
@@ -6007,24 +5890,6 @@ html.atelier .lock-notification--error {
 
   html.atelier .atelier-about-side {
     position: static;
-    max-width: none;
-  }
-
-  html.atelier .atelier-about-photo {
-    max-width: 220px;
-    height: 270px;
-    margin: 0 auto;
-  }
-
-  html.atelier .atelier-about-frame {
-    text-align: center;
-  }
-
-  html.atelier .atelier-about-frame figcaption {
-    padding-left: 0;
-  }
-
-  html.atelier .atelier-about-index {
     max-width: none;
   }
 

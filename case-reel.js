@@ -358,16 +358,41 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
+        syncLoop();
       }).observe(lane);
     }
 
+    var rafId = 0;
     var last = performance.now();
+    var unlocked = !document.body.classList.contains('portfolio-is-locked') ||
+      document.documentElement.classList.contains('is-unlocked');
+
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    function startLoop() {
+      if (rafId || !unlocked || document.hidden || !visible) return;
+      if (!setW) measure();
+      last = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function syncLoop() {
+      if (!unlocked || document.hidden || !visible) stopLoop();
+      else startLoop();
+    }
+
     function frame(now) {
+      rafId = 0;
+      if (!unlocked || document.hidden || !visible) return;
       var dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      // The section has no width while the lock screen hides the page.
       if (!setW) measure();
-      if (visible && setW && !document.hidden) {
+      if (setW) {
         if (!drag) {
           var fast = Math.abs(speed) > Math.abs(BASE) * 1.5;
           speed += (target - speed) * Math.min(1, dt * (fast ? 2.2 : 3.5));
@@ -377,9 +402,20 @@
         while (x > -setW) x -= setW;
         track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
       }
-      requestAnimationFrame(frame);
+      rafId = requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+
+    document.addEventListener('visibilitychange', syncLoop);
+
+    if (unlocked) {
+      startLoop();
+    } else {
+      document.addEventListener('portfolio-unlocked', function () {
+        unlocked = true;
+        measure();
+        startLoop();
+      }, { once: true });
+    }
   }
 
   SECTIONS.forEach(setup);

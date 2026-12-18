@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="base.css?v=20261201">
   <link rel="stylesheet" href="atelier.css?v=20261201">
   <link rel="stylesheet" href="motion.css?v=20261201">
-  <noscript><style>.fx-ch>span{transform:none!important}.home-kicker,.home-subtitle,.home-desc,.home-btns,.home-rotate,.hero-rule{opacity:1!important}.home-photo{filter:none!important;transform:rotate(-3.5deg)!important}</style></noscript>
+  <noscript><style>.fx-ch>span{transform:none!important}.home-kicker,.home-subtitle,.home-desc,.home-btns,.home-rotate,.hero-rule{opacity:1!important}</style></noscript>
   <script src="portfolio-lock.js?v=20261201" defer></script>
 </head>
 <body>
@@ -71,8 +71,8 @@
         <span class="logo" aria-hidden="true">P<span class="logo-brace">{ }</span></span>
       </div>
       <div class="lock-scene">
-      <div class="lock-porch" aria-hidden="true">
-        <svg class="lock-fx" width="0" height="0" focusable="false">
+      <div class="lock-porch">
+        <svg class="lock-fx" width="0" height="0" focusable="false" aria-hidden="true">
           <filter id="lock-fluff" x="-40%" y="-60%" width="180%" height="220%">
             <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="7" result="noise"/>
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="13" xChannelSelector="R" yChannelSelector="G" result="fluff"/>
@@ -80,22 +80,22 @@
           </filter>
         </svg>
         <span class="lock-sky">
-          <i class="lock-sun"></i><i class="lock-moon"></i>
-          <i class="lock-cloud"></i><i class="lock-cloud is-b"></i>
+          <button type="button" class="lock-sun" aria-label="Switch to dark mode"></button><button type="button" class="lock-moon" aria-label="Switch to light mode"></button>
+          <i class="lock-cloud" aria-hidden="true"></i><i class="lock-cloud is-b" aria-hidden="true"></i>
         </span>
-        <span class="lock-lamp"><i></i></span>
-        <span class="lock-knock">knock knock</span>
+        <span class="lock-lamp" aria-hidden="true"><i></i></span>
+        <span class="lock-knock" aria-hidden="true">knock knock</span>
         <div class="lock-frame">
-          <div class="lock-door">
-            <span class="lock-window">
+          <button type="button" class="lock-door" aria-label="Knock on the front door">
+            <span class="lock-window" aria-hidden="true">
               <i class="lock-bulb"></i>
               <i class="lock-curtain"></i>
               <i class="lock-curtain is-r"></i>
             </span>
-            <span class="lock-plate"><span class="lock-plate-name" id="lock-plate-name">guest</span></span>
-            <span class="lock-slot"></span>
-            <span class="lock-knob"></span>
-          </div>
+            <span class="lock-plate" aria-hidden="true"><span class="lock-plate-name" id="lock-plate-name">guest</span></span>
+            <span class="lock-slot" aria-hidden="true"></span>
+            <span class="lock-knob" aria-hidden="true"></span>
+          </button>
         </div>
         <svg class="lock-plant" viewBox="0 0 40 58" aria-hidden="true">
           <defs>
@@ -111,8 +111,8 @@
           <path class="lock-pot" d="M8.5 39h23l-2.6 17.5h-17.8z"/>
           <rect class="lock-pot-rim" x="6.5" y="34" width="27" height="5.5" rx="1.4"/>
         </svg>
-        <span class="lock-say" id="lock-say"></span>
-        <span class="lock-steps"></span>
+        <span class="lock-say" id="lock-say" aria-live="polite"></span>
+        <span class="lock-steps" aria-hidden="true"></span>
       </div>
       <div class="atelier-gate" id="lock-card">
         <div class="lock-content">
@@ -148,7 +148,7 @@
               <span class="btn-loader" style="display: none;">Opening the door…</span>
             </button>
           </form>
-          <button type="button" class="lock-owner" id="lock-owner">I live here</button>
+          <button type="button" class="lock-owner" id="lock-owner" aria-pressed="false">I live here</button>
         </div>
       </div>
       </div>
@@ -173,7 +173,7 @@
         </li>
         <li><a href="#about">About</a></li>
         <li class="dropdown">
-          <a href="#case-studies" class="dropbtn">Work</a>
+          <a href="#case-studies" class="dropbtn" aria-expanded="false" aria-haspopup="true">Work</a>
           <div class="dropdown-content">
             <a href="#case-studies"><svg class="nav-menu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 10.5 13l3.5 3L19 9"/><path d="M14.5 9H19v4.5"/></svg><span class="nav-menu-text">Product (Case Studies)<small>How I think, problem to launch</small></span></a>
             <a href="#design-projects"><svg class="nav-menu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5 4.5 4.5-9 9H5.5V14z"/><path d="m12.5 7 4.5 4.5"/></svg><span class="nav-menu-text">Design<small>Screens made for real people</small></span></a>
@@ -187,7 +187,7 @@
         <li class="nav-more-item"><a href="#writing">Writing</a></li>
         <li class="nav-more-item"><a href="#fun-facts">Fun Facts</a></li>
         <li class="dropdown nav-more">
-          <a href="#certifications" class="dropbtn">More</a>
+          <a href="#certifications" class="dropbtn" aria-expanded="false" aria-haspopup="true">More</a>
           <div class="dropdown-content">
             <a href="#certifications">Certifications</a>
             <a href="#education">Education</a>
@@ -240,7 +240,7 @@
       </div>
       <div class="home-right">
         <div class="home-mascot">
-          <div class="atelier-mascot" role="img" tabindex="0" aria-label="Cartoon of Deepika Dubey that follows your cursor. Click to say hi.">
+          <div class="atelier-mascot" role="button" tabindex="0" aria-label="Deepika (interactive mascot — click to interact)">
             <span class="atelier-mascot-layer atelier-mascot-look" aria-hidden="true"></span>
             <span class="atelier-mascot-layer atelier-mascot-react" aria-hidden="true"></span>
           </div>
@@ -1556,3 +1556,5 @@
   <script src="case-reel.js?v=20261201" defer></script>
   <script src="motion.js?v=20261201" defer></script>
   <script src="mascot.js?v=20261201" defer></script>
+</body>
+</html>

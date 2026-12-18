@@ -100,12 +100,18 @@
   function dockProgress() {
     var bar = document.querySelector('.scroll-progress');
     var nav = document.querySelector('.navbar');
-    if (!bar || !nav) return;
+    if (!bar || !nav) return false;
     var home = desktop.matches ? nav : document.body;
     if (bar.parentElement !== home) home.appendChild(bar);
+    return true;
   }
-  dockProgress();
   window.addEventListener('load', dockProgress);
+  if (!dockProgress() && window.MutationObserver && document.body) {
+    var progressObs = new MutationObserver(function () {
+      if (dockProgress()) progressObs.disconnect();
+    });
+    progressObs.observe(document.body, { childList: true });
+  }
 
   function refresh() {
     dockProgress();

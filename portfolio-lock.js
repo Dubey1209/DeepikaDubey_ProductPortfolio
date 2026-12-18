@@ -9,9 +9,12 @@ class PortfolioLock {
     // ?guest forgets the owner, to see the door the way visitors do.
     if (/[?&]guest\b/.test(location.search)) {
       try { localStorage.removeItem(this.ownerKey); } catch { /* private mode */ }
-      sessionStorage.removeItem(this.sessionKey);
+      try { sessionStorage.removeItem(this.sessionKey); } catch { /* private mode */ }
+      document.documentElement.classList.remove('is-unlocked');
     }
-    if (sessionStorage.getItem(this.sessionKey) === 'true' || this.isOwnerDevice()) {
+    let unlocked = false;
+    try { unlocked = sessionStorage.getItem(this.sessionKey) === 'true'; } catch { /* private mode */ }
+    if (unlocked || this.isOwnerDevice()) {
       this.unlockInstant();
       return;
     }
@@ -39,7 +42,7 @@ class PortfolioLock {
     if (this.opening) return;
     this.opening = true;
     try { localStorage.setItem(this.ownerKey, PortfolioLock.OWNER); } catch { /* private mode */ }
-    sessionStorage.setItem(this.sessionKey, 'true');
+    try { sessionStorage.setItem(this.sessionKey, 'true'); } catch { /* private mode */ }
     this.porch?.peek(3000);
     this.porch?.walk(8);
     this.porch?.say('Oh, it’s you! Welcome home, Deepika.', 2000);
@@ -361,7 +364,7 @@ class PortfolioLock {
       // The note to the owner goes in the background; the door never waits
       // on an email service.
       this.sendVisitorData(name);
-      sessionStorage.setItem(this.sessionKey, 'true');
+      try { sessionStorage.setItem(this.sessionKey, 'true'); } catch { /* private mode */ }
       await this.playUnlock(name);
     } catch {
       this.notify('Something went wrong. Please try again.', 'error');

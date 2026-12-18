@@ -257,39 +257,6 @@ html.has-fx-cursor.fx-text .fx-cursor-ball {
   transform-origin: left center;
 }
 
-.home-photo-stage {
-  position: relative;
-  display: inline-block;
-  transform-origin: 70% 80%;
-}
-
-.home-photo-stage::before {
-  content: "";
-  position: absolute;
-  inset: 22px -18px -22px 18px;
-  border-radius: 1.7rem;
-  background: color-mix(in srgb, var(--spin) 70%, var(--ink));
-  z-index: 0;
-  transform: rotate(8deg);
-  pointer-events: none;
-}
-
-.home-photo-stage .home-photo {
-  position: relative;
-  z-index: 1;
-}
-
-.home-section.hero-live .home-photo-stage {
-  animation: photoFloat 5.6s ease-in-out infinite;
-}
-
-@keyframes photoFloat {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -14px, 0); }
-}
-
-.home-section.hero-playing .home-photo,
-.home-section.hero-playing .home-photo-stage,
 .home-section.hero-playing .home-btns .btn {
   transition: none !important;
 }
@@ -381,18 +348,6 @@ html.atelier .fx-fill svg {
     background: transparent !important;
     color: var(--paper) !important;
     transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) !important;
-  }
-
-  html.has-fx-cursor .home-photo,
-  html.has-fx-cursor .home-photo:hover {
-    transform: rotate(-3.5deg) translate3d(var(--fx-x, 0px), var(--fx-y, 0px), 0) scale(var(--fx-s, 1));
-    transition: transform 0.2s ease-out;
-  }
-
-  html.has-fx-cursor .atelier-about-photo,
-  html.has-fx-cursor .atelier-about-frame:hover .atelier-about-photo {
-    transform: rotate(2.5deg) translate3d(var(--fx-x, 0px), var(--fx-y, 0px), 0) scale(var(--fx-s, 1));
-    transition: transform 0.2s ease-out;
   }
 }
 
@@ -682,14 +637,6 @@ html.atelier .fx-fill:focus-visible::before {
 }
 
 /* —— Spotlight, footer, nav —— */
-/* Photos must never get clipped/hidden by motion experiments */
-html.atelier .atelier-about-photo,
-html.atelier .home-photo {
-  clip-path: none !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
 html.atelier .navbar {
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
@@ -793,10 +740,6 @@ html.has-fx-cursor.fx-view .fx-cursor-label span {
 
   html.atelier .fx-fill::before {
     display: none;
-  }
-
-  .home-section.hero-live .home-photo-stage {
-    animation: none !important;
   }
 
   html.atelier .project-card:nth-child(n):hover,

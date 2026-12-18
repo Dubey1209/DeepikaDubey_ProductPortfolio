@@ -61,21 +61,30 @@
         </li>
         <li><a href="index.html#about">About</a></li>
         <li class="dropdown">
-          <a href="index.html#case-studies" class="dropbtn">Work</a>
+          <a href="index.html#case-studies" class="dropbtn" aria-expanded="false" aria-haspopup="true">Work</a>
           <div class="dropdown-content">
-            <a href="index.html#case-studies">Product (Case Studies)</a>
-            <a href="index.html#design-projects">Design</a>
-            <a href="index.html#technical-projects">Technical Projects</a>
+            <a href="index.html#case-studies"><svg class="nav-menu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 10.5 13l3.5 3L19 9"/><path d="M14.5 9H19v4.5"/></svg><span class="nav-menu-text">Product (Case Studies)<small>How I think, problem to launch</small></span></a>
+            <a href="index.html#design-projects"><svg class="nav-menu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5 4.5 4.5-9 9H5.5V14z"/><path d="m12.5 7 4.5 4.5"/></svg><span class="nav-menu-text">Design<small>Screens made for real people</small></span></a>
+            <a href="index.html#technical-projects"><svg class="nav-menu-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 8-4 4 4 4"/><path d="m15.5 8 4 4-4 4"/><path d="m13.2 6-2.4 12"/></svg><span class="nav-menu-text">Technical Projects<small>Things I built with my own hands</small></span></a>
           </div>
         </li>
         <li><a href="index.html#skills">Skills</a></li>
-        <li><a href="index.html#certifications">Certifications</a></li>
-        <li><a href="index.html#education">Education</a></li>
+        <li class="nav-more-item"><a href="index.html#certifications">Certifications</a></li>
+        <li class="nav-more-item"><a href="index.html#education">Education</a></li>
         <li><a href="index.html#experience">Experience</a></li>
-        <li><a href="index.html#writing">Writing</a></li>
-        <li><a href="index.html#fun-facts">Fun Facts</a></li>
-        <li><a href="my-story.html">Story</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
+        <li class="nav-more-item"><a href="index.html#writing">Writing</a></li>
+        <li class="nav-more-item"><a href="index.html#fun-facts">Fun Facts</a></li>
+        <li class="dropdown nav-more">
+          <a href="index.html#certifications" class="dropbtn" aria-expanded="false" aria-haspopup="true">More</a>
+          <div class="dropdown-content">
+            <a href="index.html#certifications">Certifications</a>
+            <a href="index.html#education">Education</a>
+            <a href="index.html#writing">Writing</a>
+            <a href="index.html#fun-facts">Fun Facts</a>
+          </div>
+        </li>
+        <li><a href="my-story.html" aria-current="page">Story</a></li>
+        <li class="nav-cta"><a href="index.html#contact">Contact</a></li>
         <li class="drawer-theme-toggle-li">
           <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" class="theme-toggle-btn">
             <span class="theme-toggle-icon-wrapper">
@@ -324,7 +333,7 @@
           </ul>
         </div>
       </div>
-      <p class="fx-footer-mark" aria-hidden="true"><span>Let’s ship<i class="fx-footer-dot">.</i></span></p>
+      <p class="fx-footer-mark" aria-hidden="true"><span>Let<i class="fxf-apos">’</i>s sh<b class="fxf-tittle"></b>ıp<b class="fxf-dot"></b></span></p>
       <div class="atelier-footer-bottom">
         <p>© 2026 Deepika Dubey</p>
         <a href="#main-content">Back to top</a>
@@ -336,9 +345,10 @@
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script src="vendor/lenis.min.js" defer></script>
-  <script src="script.js?v=20261201" defer></script>
+  <script src="nav.js?v=20261201" defer></script>
   <script src="theme-toggle.js?v=20261201" defer></script>
   <script src="tap-sound.js?v=20261201" defer></script>
+  <script src="script.js?v=20261201" defer></script>
   <script src="motion.js?v=20261201" defer></script>
   <script src="vendor/page-flip.browser.js" defer></script>
   <script src="story-book.js?v=20261201" defer></script>

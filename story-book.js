@@ -6,6 +6,11 @@
   if (!sourceChapters.length) return;
 
   document.documentElement.classList.add('has-story-book');
+  var storyBody = document.querySelector('.story-body');
+  if (storyBody) {
+    storyBody.setAttribute('aria-hidden', 'true');
+    storyBody.inert = true;
+  }
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var AUTO_MS = 10000;
@@ -41,9 +46,16 @@
   }
 
   var size = fitSize();
-  var CPL = size.width < 320 ? 38 : size.width < 400 ? 46 : 54;
-  var PAGE_LINES = Math.max(5, Math.floor((size.height - 128) / 26));
-  var TOC_PER_PAGE = Math.max(6, PAGE_LINES - 2);
+  var CPL = 54;
+  var PAGE_LINES = 10;
+  var TOC_PER_PAGE = 8;
+
+  function computeMetrics() {
+    CPL = size.width < 320 ? 38 : size.width < 400 ? 46 : 54;
+    PAGE_LINES = Math.max(5, Math.floor((size.height - 128) / 26));
+    TOC_PER_PAGE = Math.max(6, PAGE_LINES - 2);
+  }
+  computeMetrics();
 
   var flip = null;
   var autoTimer = null;
@@ -249,7 +261,8 @@
       num: textOf(ch.querySelector('.story-num')) || String(i + 1).padStart(2, '0'),
       title: textOf(copy.querySelector('h2')),
       roman: ROMAN[i] || String(i + 1),
-      blocks: blocksFrom(copy)
+      copy: copy,
+      blocks: []
     });
   });
 
@@ -265,173 +278,187 @@
     };
   }
 
-  var actPacked = [];
-  if (actPage) {
-    actPacked = packBlocks(actPage.lines.map(function (line) {
-      return { html: '<p class="wb-line">' + esc(line) + '</p>', lines: lineCount(line), text: line };
-    }), '', 0);
-  }
-
-  var packed = chapters.map(function (ch) {
-    return packBlocks(ch.blocks, '', 0);
-  });
-  var tocCount = Math.ceil(chapters.length / TOC_PER_PAGE);
-  var folio = 1 + tocCount;
-  var startPages = [];
-  chapters.forEach(function (ch, i) {
-    if (actPage && i === 9) folio += 1 + Math.max(1, actPacked.length);
-    startPages[i] = folio;
-    folio += 1 + Math.max(1, packed[i].length);
-  });
-
   var sheets = [];
-  var printed = 1;
 
-  sheets.push(sheet(
-    '<div class="wb-write">' +
-      '<div class="sb-cover-inner">' +
-        '<i class="sb-band" aria-hidden="true"></i>' +
-        '<p class="sb-cover-vol" aria-hidden="true">vol. I</p>' +
-        '<div class="sb-label">' +
-          '<p class="sb-cover-kicker">The long version</p>' +
-          '<h3 class="sb-cover-title"><span>Wanna know me</span><span>beyond the resume?</span></h3>' +
-          '<p class="sb-label-by">a journal by Deepika</p>' +
-        '</div>' +
-        '<div class="sb-cover-portrait">' +
-          cameo('is-cover is-sticker', 4, false) +
-          '<p class="sb-cover-note" aria-hidden="true"><span>psst,</span><span>that’s me</span>' + ARROW + '</p>' +
-        '</div>' +
-      '</div>' +
-    '</div>',
-    { cover: true }
-  ));
-  pageMeta.push({ kind: 'cover' });
+  function buildSheets() {
+    computeMetrics();
+    pageMeta = [];
+    chapterStart = [];
+    sheets = [];
 
-  var tocButtons = chapters.map(function (ch, i) {
-    return '<button type="button" class="wb-toc-row" data-chapter="' + i + '">' +
-      '<span class="wb-toc-num">' + ch.num + '</span>' +
-      '<span class="wb-toc-copy"><span class="wb-toc-title">' + esc(ch.title) + '</span></span>' +
-      '<span class="wb-toc-dots" aria-hidden="true"></span>' +
-      '<span class="wb-toc-page">' + startPages[i] + '</span>' +
-    '</button>';
-  });
+    chapters.forEach(function (ch) {
+      ch.blocks = blocksFrom(ch.copy);
+    });
 
-  for (var t = 0; t < tocButtons.length; t += TOC_PER_PAGE) {
-    var slice = tocButtons.slice(t, t + TOC_PER_PAGE).join('');
-    var part = tocCount > 1 ? 'Contents ' + (Math.floor(t / TOC_PER_PAGE) + 1) : 'Contents';
+    var actPacked = [];
+    if (actPage) {
+      actPacked = packBlocks(actPage.lines.map(function (line) {
+        return { html: '<p class="wb-line">' + esc(line) + '</p>', lines: lineCount(line), text: line };
+      }), '', 0);
+    }
+
+    var packed = chapters.map(function (ch) {
+      return packBlocks(ch.blocks, '', 0);
+    });
+    var tocCount = Math.ceil(chapters.length / TOC_PER_PAGE);
+    var folio = 1 + tocCount;
+    var startPages = [];
+    chapters.forEach(function (ch, i) {
+      if (actPage && i === 9) folio += 1 + Math.max(1, actPacked.length);
+      startPages[i] = folio;
+      folio += 1 + Math.max(1, packed[i].length);
+    });
+
+    var printed = 1;
+
     sheets.push(sheet(
       '<div class="wb-write">' +
-        '<header class="wb-running"><span>The long version</span><span>' + part + '</span></header>' +
-        '<p class="wb-kicker">Front matter</p>' +
-        '<h3 class="wb-title">Contents</h3>' +
-        (t === 0 ? '<p class="sb-toc-note" aria-hidden="true">start here' + ARROW + '</p>' : '') +
-        '<div class="wb-toc">' + slice + '</div>' +
-      '</div>' +
-      '<footer class="wb-folio">' + printed++ + '</footer>',
-      { cls: 'sb-toc-page' }
+        '<div class="sb-cover-inner">' +
+          '<i class="sb-band" aria-hidden="true"></i>' +
+          '<p class="sb-cover-vol" aria-hidden="true">vol. I</p>' +
+          '<div class="sb-label">' +
+            '<p class="sb-cover-kicker">The long version</p>' +
+            '<h3 class="sb-cover-title"><span>Wanna know me</span><span>beyond the resume?</span></h3>' +
+            '<p class="sb-label-by">a journal by Deepika</p>' +
+          '</div>' +
+          '<div class="sb-cover-portrait">' +
+            cameo('is-cover is-sticker', 4, false) +
+            '<p class="sb-cover-note" aria-hidden="true"><span>psst,</span><span>that’s me</span>' + ARROW + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>',
+      { cover: true }
     ));
-    pageMeta.push({ kind: 'index' });
-  }
+    pageMeta.push({ kind: 'cover' });
 
-  chapters.forEach(function (ch, chIndex) {
-    if (actPage && chIndex === 9) {
+    var tocButtons = chapters.map(function (ch, i) {
+      return '<button type="button" class="wb-toc-row" data-chapter="' + i + '">' +
+        '<span class="wb-toc-num">' + ch.num + '</span>' +
+        '<span class="wb-toc-copy"><span class="wb-toc-title">' + esc(ch.title) + '</span></span>' +
+        '<span class="wb-toc-dots" aria-hidden="true"></span>' +
+        '<span class="wb-toc-page">' + startPages[i] + '</span>' +
+      '</button>';
+    });
+
+    for (var t = 0; t < tocButtons.length; t += TOC_PER_PAGE) {
+      var slice = tocButtons.slice(t, t + TOC_PER_PAGE).join('');
+      var part = tocCount > 1 ? 'Contents ' + (Math.floor(t / TOC_PER_PAGE) + 1) : 'Contents';
+      sheets.push(sheet(
+        '<div class="wb-write">' +
+          '<header class="wb-running"><span>The long version</span><span>' + part + '</span></header>' +
+          '<p class="wb-kicker">Front matter</p>' +
+          '<h3 class="wb-title">Contents</h3>' +
+          (t === 0 ? '<p class="sb-toc-note" aria-hidden="true">start here' + ARROW + '</p>' : '') +
+          '<div class="wb-toc">' + slice + '</div>' +
+        '</div>' +
+        '<footer class="wb-folio">' + printed++ + '</footer>',
+        { cls: 'sb-toc-page' }
+      ));
+      pageMeta.push({ kind: 'index' });
+    }
+
+    chapters.forEach(function (ch, chIndex) {
+      if (actPage && chIndex === 9) {
+        sheets.push(sheet(
+          '<div class="wb-write sb-open">' +
+            '<p class="sb-open-kicker">' + esc(actPage.kicker || 'Act II') + '</p>' +
+            '<p class="sb-open-roman">II</p>' +
+            '<h3 class="sb-open-title">' + esc(actPage.title) + '</h3>' +
+            SQUIGGLE +
+          '</div>' +
+          '<footer class="wb-folio">' + printed++ + '</footer>',
+          { cls: 'sb-act-page' }
+        ));
+        pageMeta.push({ kind: 'act' });
+        actPacked.forEach(function (body) {
+          sheets.push(sheet(
+            '<div class="wb-write">' +
+              '<header class="wb-running"><span>The long version</span><span>Act II</span></header>' +
+              body +
+            '</div>' +
+            '<footer class="wb-folio">' + printed++ + '</footer>'
+          ));
+          pageMeta.push({ kind: 'act' });
+        });
+      }
+
+      chapterStart[chIndex] = sheets.length;
+      var mood = MOODS[chIndex] || [2, 4, 'hi'];
       sheets.push(sheet(
         '<div class="wb-write sb-open">' +
-          '<p class="sb-open-kicker">' + esc(actPage.kicker || 'Act II') + '</p>' +
-          '<p class="sb-open-roman">II</p>' +
-          '<h3 class="sb-open-title">' + esc(actPage.title) + '</h3>' +
+          '<span class="sb-open-num" aria-hidden="true">' + ch.num + '</span>' +
+          '<p class="sb-open-kicker sb-tape ' + TAPES[chIndex % TAPES.length] + '">Chapter ' + ch.roman + '</p>' +
+          '<span class="sb-mood-wrap" data-face="' + mood[0] + '" data-alt="' + mood[1] + '">' +
+            cameo('is-sticker is-mood' + (chIndex % 2 ? ' is-tilt-r' : ''), 4, false, mood[0]) +
+            '<span class="sb-mood-note' + (chIndex % 2 ? ' is-left' : '') + '" aria-hidden="true">' + esc(mood[2]) + '</span>' +
+          '</span>' +
+          '<h3 class="sb-open-title">' + esc(ch.title) + '</h3>' +
           SQUIGGLE +
         '</div>' +
         '<footer class="wb-folio">' + printed++ + '</footer>',
-        { cls: 'sb-act-page' }
+        { cls: 'sb-opener' }
       ));
-      pageMeta.push({ kind: 'act' });
-      actPacked.forEach(function (body) {
+      pageMeta.push({ kind: 'opener', ch: chIndex });
+
+      var lastPage = packed[chIndex].length - 1;
+      packed[chIndex].forEach(function (body, pageIndex) {
+        var open = '<p class="wb-line">';
+        var first = body.charAt(open.length);
+        if (pageIndex === 0 && body.indexOf(open) === 0 && /[A-Za-z]/.test(first)) {
+          body = '<p class="wb-line"><span class="wb-drop">' + first + '</span>' + body.slice(open.length + 1);
+        }
+        if (pageIndex === lastPage && /<\/p>$/.test(body)) {
+          body = body.slice(0, -4) + '<span class="sb-end-mark" aria-hidden="true"> ✦</span></p>';
+        }
+        // A chai ring on the odd page, the way a real journal gets used.
+        var ring = printed % 9 === 4 ? ' has-ring' : '';
+        var room = PAGE_LINES - 1 - linesIn(body) >= 3;
+        var keep = KEEPSAKES[printed % KEEPSAKES.length];
+        var keepHtml = keep === 'sb-k-clip' ? CLIP :
+          keep === 'sb-k-stamp' ? '<span class="sb-keep sb-k-stamp" aria-hidden="true"><b>' + ch.roman + '</b><i>chapter</i></span>' :
+          '<span class="sb-keep ' + keep + '" aria-hidden="true"></span>';
         sheets.push(sheet(
+          keepHtml +
           '<div class="wb-write">' +
-            '<header class="wb-running"><span>The long version</span><span>Act II</span></header>' +
+            '<header class="wb-running"><span>Chapter ' + ch.roman + '</span><span>' + esc(ch.title) + '</span></header>' +
             body +
           '</div>' +
-          '<footer class="wb-folio">' + printed++ + '</footer>'
+          (room && !ring ? doodle(printed) : '') +
+          '<footer class="wb-folio">' + printed++ + '</footer>',
+          { cls: 'sb-text' + ring + (keep === 'sb-k-stamp' ? '' : ' has-keep-top') }
         ));
-        pageMeta.push({ kind: 'act' });
+        pageMeta.push({ kind: 'chapter', ch: chIndex });
       });
-    }
-
-    chapterStart[chIndex] = sheets.length;
-    var mood = MOODS[chIndex] || [2, 4, 'hi'];
-    sheets.push(sheet(
-      '<div class="wb-write sb-open">' +
-        '<span class="sb-open-num" aria-hidden="true">' + ch.num + '</span>' +
-        '<p class="sb-open-kicker sb-tape ' + TAPES[chIndex % TAPES.length] + '">Chapter ' + ch.roman + '</p>' +
-        '<span class="sb-mood-wrap" data-face="' + mood[0] + '" data-alt="' + mood[1] + '">' +
-          cameo('is-sticker is-mood' + (chIndex % 2 ? ' is-tilt-r' : ''), 4, false, mood[0]) +
-          '<span class="sb-mood-note' + (chIndex % 2 ? ' is-left' : '') + '" aria-hidden="true">' + esc(mood[2]) + '</span>' +
-        '</span>' +
-        '<h3 class="sb-open-title">' + esc(ch.title) + '</h3>' +
-        SQUIGGLE +
-      '</div>' +
-      '<footer class="wb-folio">' + printed++ + '</footer>',
-      { cls: 'sb-opener' }
-    ));
-    pageMeta.push({ kind: 'opener', ch: chIndex });
-
-    var lastPage = packed[chIndex].length - 1;
-    packed[chIndex].forEach(function (body, pageIndex) {
-      var open = '<p class="wb-line">';
-      var first = body.charAt(open.length);
-      if (pageIndex === 0 && body.indexOf(open) === 0 && /[A-Za-z]/.test(first)) {
-        body = '<p class="wb-line"><span class="wb-drop">' + first + '</span>' + body.slice(open.length + 1);
-      }
-      if (pageIndex === lastPage && /<\/p>$/.test(body)) {
-        body = body.slice(0, -4) + '<span class="sb-end-mark" aria-hidden="true"> ✦</span></p>';
-      }
-      // A chai ring on the odd page, the way a real journal gets used.
-      var ring = printed % 9 === 4 ? ' has-ring' : '';
-      var room = PAGE_LINES - 1 - linesIn(body) >= 3;
-      var keep = KEEPSAKES[printed % KEEPSAKES.length];
-      var keepHtml = keep === 'sb-k-clip' ? CLIP :
-        keep === 'sb-k-stamp' ? '<span class="sb-keep sb-k-stamp" aria-hidden="true"><b>' + ch.roman + '</b><i>chapter</i></span>' :
-        '<span class="sb-keep ' + keep + '" aria-hidden="true"></span>';
-      sheets.push(sheet(
-        keepHtml +
-        '<div class="wb-write">' +
-          '<header class="wb-running"><span>Chapter ' + ch.roman + '</span><span>' + esc(ch.title) + '</span></header>' +
-          body +
-        '</div>' +
-        (room && !ring ? doodle(printed) : '') +
-        '<footer class="wb-folio">' + printed++ + '</footer>',
-        { cls: 'sb-text' + ring + (keep === 'sb-k-stamp' ? '' : ' has-keep-top') }
-      ));
-      pageMeta.push({ kind: 'chapter', ch: chIndex });
     });
-  });
 
-  sheets.push(sheet(
-    '<div class="wb-write sb-open">' +
-      '<p class="sb-open-kicker sb-tape is-tape-a">The end</p>' +
-      '<span class="sb-mood-wrap" data-face="2" data-alt="1">' +
-        cameo('is-sticker is-mood', 4, false, 2) +
-        '<span class="sb-mood-note" aria-hidden="true">thank you!</span>' +
-      '</span>' +
-      '<h3 class="sb-open-title">Watch me. I’m just getting started.</h3>' +
-      SQUIGGLE +
-      '<button type="button" class="wb-cta" data-chapter="cover">Back to the cover</button>' +
-    '</div>' +
-    '<footer class="wb-folio">fin</footer>',
-    { cls: 'sb-opener sb-end-page' }
-  ));
-  pageMeta.push({ kind: 'end' });
-
-  if (sheets.length % 2) {
     sheets.push(sheet(
       '<div class="wb-write sb-open">' +
-        '<p class="sb-endpaper-note">thanks for reading, truly.</p>' +
-      '</div>',
-      { cls: 'sb-endpaper' }
+        '<p class="sb-open-kicker sb-tape is-tape-a">The end</p>' +
+        '<span class="sb-mood-wrap" data-face="2" data-alt="1">' +
+          cameo('is-sticker is-mood', 4, false, 2) +
+          '<span class="sb-mood-note" aria-hidden="true">thank you!</span>' +
+        '</span>' +
+        '<h3 class="sb-open-title">Watch me. I’m just getting started.</h3>' +
+        SQUIGGLE +
+        '<button type="button" class="wb-cta" data-chapter="cover">Back to the cover</button>' +
+      '</div>' +
+      '<footer class="wb-folio">fin</footer>',
+      { cls: 'sb-opener sb-end-page' }
     ));
     pageMeta.push({ kind: 'end' });
+
+    if (sheets.length % 2) {
+      sheets.push(sheet(
+        '<div class="wb-write sb-open">' +
+          '<p class="sb-endpaper-note">thanks for reading, truly.</p>' +
+        '</div>',
+        { cls: 'sb-endpaper' }
+      ));
+      pageMeta.push({ kind: 'end' });
+    }
   }
+
+  buildSheets();
 
   mount.innerHTML =
     '<div class="work-book story-book" id="story-book">' +
@@ -814,14 +841,6 @@
     createFlip(0);
   }
 
-  book.querySelectorAll('[data-book]').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      step(btn.getAttribute('data-book') === 'next' ? 'next' : 'prev');
-    });
-  });
-
   book.addEventListener('click', function (e) {
     var nav = e.target.closest('[data-book]');
     if (nav && flip) {
@@ -886,12 +905,22 @@
       var sizeChanged = Math.abs(next.width - size.width) > 12 || Math.abs(next.height - size.height) > 40;
       if (!modeChanged && !sizeChanged) return;
       var page = flip ? flip.getCurrentPageIndex() : 0;
+      var prevMeta = pageMeta[page];
       size = next;
+      buildSheets();
+      var targetPage = Math.min(page, sheets.length - 1);
+      if (prevMeta) {
+        if (prevMeta.kind === 'cover') targetPage = 0;
+        else if (prevMeta.kind === 'end') targetPage = sheets.length - 1;
+        else if (typeof prevMeta.ch === 'number' && typeof chapterStart[prevMeta.ch] === 'number') {
+          targetPage = chapterStart[prevMeta.ch];
+        }
+      }
       applyShell();
-      createFlip(page);
+      createFlip(targetPage);
       paintStatus();
       armAuto();
-    }, 220);
+    }, 300);
   });
 
   boot(0);

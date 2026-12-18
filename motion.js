@@ -119,12 +119,9 @@
 
     var mx = window.innerWidth / 2;
     var my = window.innerHeight / 2;
-    var moveDot;
     var moveBallX;
     var moveBallY;
     if (gsap && gsap.quickTo) {
-      moveDot = gsap.quickTo(dot, 'x', { duration: 0.16, ease: 'power3.out' });
-      gsap.quickTo(dot, 'y', { duration: 0.16, ease: 'power3.out' });
       moveBallX = gsap.quickTo(ball, 'x', { duration: 0.3, ease: 'power3.out' });
       moveBallY = gsap.quickTo(ball, 'y', { duration: 0.3, ease: 'power3.out' });
     }
@@ -255,8 +252,6 @@
         el.style.setProperty('--fx-s', '1');
       });
     }
-    drift(document.querySelector('.home-photo'), 18);
-    drift(document.querySelector('.atelier-about-photo'), 16);
     magFn = magnetic;
   }
 
@@ -502,8 +497,8 @@
           stagger: 0.045,
           ease: 'expo.out'
         });
+        setTimeout(function () { g.set(bits, { clearProps: 'transform' }); }, 4500);
       });
-      setTimeout(function () { g.set(bits, { clearProps: 'transform' }); }, 4500);
     }
 
     [
@@ -519,10 +514,6 @@
 
     var aboutNotes = document.querySelector('.atelier-about-notes');
     if (aboutNotes) g.set(aboutNotes, { perspective: 1000 });
-
-    fly(document.querySelectorAll('.atelier-about-index li'), function () {
-      return { x: -36, y: 18 };
-    }, { stagger: 0.14, duration: 1.15 });
 
     fly(document.querySelectorAll('.atelier-about-lede'), function () {
       return { y: 36 };
@@ -637,21 +628,6 @@
       return { x: -24, y: 10 };
     }, { stagger: 0.08, duration: 0.9 });
 
-    var frame = document.querySelector('.atelier-about-frame');
-    if (frame && !frame.dataset.fxParallax && window.innerWidth >= 900) {
-      frame.dataset.fxParallax = '1';
-      g.to(frame, {
-        y: -56,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.about-section',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1.2
-        }
-      });
-    }
-
     var homeRight = document.querySelector('.home-right');
     if (homeRight && !homeRight.dataset.fxParallax && window.innerWidth >= 900) {
       homeRight.dataset.fxParallax = '1';
@@ -670,7 +646,7 @@
     var mark = document.querySelector('.fx-footer-mark span');
     if (mark && !mark.dataset.fxCinema) {
       mark.dataset.fxCinema = '1';
-      g.fromTo(mark, { yPercent: 105 }, {
+      g.fromTo(mark, { yPercent: 130 }, {
         yPercent: 0,
         duration: 1.05,
         ease: 'power3.out',
@@ -709,7 +685,6 @@
     home.dataset.heroPlayed = '1';
 
     var kicker = home.querySelector('.home-kicker');
-    var photo = home.querySelector('.home-photo');
     var heroMascot = home.querySelector('.home-mascot');
     var line1 = home.querySelectorAll('.hero-line-1 .fx-ch > span');
     var line2 = home.querySelectorAll('.hero-line-2 .fx-ch > span');
@@ -718,14 +693,6 @@
     var btns = home.querySelector('.home-btns');
     var g = window.gsap;
     var finished = false;
-
-    if (photo && photo.parentElement && !photo.parentElement.classList.contains('home-photo-stage')) {
-      var wrap = document.createElement('div');
-      wrap.className = 'home-photo-stage';
-      photo.parentNode.insertBefore(wrap, photo);
-      wrap.appendChild(photo);
-    }
-    var photoStage = home.querySelector('.home-photo-stage');
 
     if (kicker && !home.querySelector('.hero-rule')) {
       var rule = document.createElement('span');
@@ -758,8 +725,6 @@
       showCopy();
       bindHeroMag();
       if (!g) return;
-      if (photo) g.set(photo, { clearProps: 'transform,filter,rotation,rotationY,x,y,scale' });
-      if (photoStage) g.set(photoStage, { clearProps: 'transform,rotation,y,scale' });
       if (heroMascot) g.set(heroMascot, { clearProps: 'transform,opacity,visibility,y' });
       g.set(line1, { clearProps: 'transform,opacity,rotation,rotationX,yPercent' });
       g.set(line2, { clearProps: 'transform,opacity,rotation,rotationX,yPercent' });
@@ -811,16 +776,6 @@
 
     if (period) {
       tl.to(period, { color: ink, duration: 0.35 }, 0.85);
-    }
-
-    if (photoStage) {
-      tl.fromTo(photoStage, { y: 36, scale: 0.94, rotation: -8 }, {
-        y: 0, scale: 1, rotation: 0, duration: 1.7, ease: 'expo.out'
-      }, 0.1);
-    } else if (photo) {
-      tl.fromTo(photo, { y: 36, scale: 0.94, rotation: -8 }, {
-        y: 0, scale: 1, rotation: -3.5, duration: 1.7, ease: 'expo.out'
-      }, 0.1);
     }
 
     if (heroMascot) {
@@ -904,7 +859,6 @@
     var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 200); };
     idle(bindCardMotion, { timeout: 900 });
     bootLenis();
-    setTimeout(bindCardMotion, 1200);
     setTimeout(function () {
       var home = document.querySelector('.home-section');
       if (home && !home.classList.contains('hero-live')) {
@@ -914,13 +868,32 @@
     }, 4500);
   }
 
+  var lockEl = document.getElementById('portfolio-lock');
+  var isGuestPreview = /[?&]guest\b/.test(location.search);
   var lockShown = false;
   try { lockShown = sessionStorage.getItem('portfolio_unlocked') !== 'true'; } catch (e) {}
-  if (lockShown || document.body.classList.contains('portfolio-is-locked')) playLock();
+  if (lockEl && (isGuestPreview || lockShown || document.body.classList.contains('portfolio-is-locked'))) {
+    playLock();
+  }
 
-  if (document.body.classList.contains('portfolio-is-locked')) {
+  var lockBlocking = lockEl &&
+    document.body.classList.contains('portfolio-is-locked') &&
+    !document.documentElement.classList.contains('is-unlocked');
+
+  if (lockBlocking) {
     document.addEventListener('portfolio-unlocked', function () {
       setTimeout(startPageMotion, 40);
+    }, { once: true });
+    // Guard against waiting indefinitely if the lock is dismissed without firing the event.
+    var unlockGuard = setInterval(function () {
+      if (!document.body.classList.contains('portfolio-is-locked') ||
+          document.documentElement.classList.contains('is-unlocked')) {
+        clearInterval(unlockGuard);
+        startPageMotion();
+      }
+    }, 500);
+    document.addEventListener('portfolio-unlocked', function () {
+      clearInterval(unlockGuard);
     }, { once: true });
   } else {
     startPageMotion();

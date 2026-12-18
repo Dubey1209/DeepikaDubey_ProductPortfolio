@@ -92,13 +92,27 @@
       submitBtn.classList.add('is-sending');
       label.textContent = 'Sending…';
 
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const companyInput = document.getElementById('company');
+      const messageInput = document.getElementById('message');
+
       const fields = {
-        name: document.getElementById('name').value,
-        email: document.getElementById('email').value,
-        company: document.getElementById('company').value || 'Not provided',
-        message: document.getElementById('message').value,
+        name: nameInput ? nameInput.value.trim() : '',
+        email: emailInput ? emailInput.value.trim() : '',
+        company: (companyInput ? companyInput.value.trim() : '') || 'Not provided',
+        message: messageInput ? messageInput.value.trim() : '',
         honey: form.querySelector('[name="_honey"]')?.value || '',
       };
+
+      if (!fields.name || !fields.email || !fields.message) {
+        formStatus.innerHTML =
+          '<div class="error-message">Please fill in your name, email, and message before sending.</div>';
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('is-sending');
+        label.textContent = originalBtnText;
+        return;
+      }
 
       // People never see the _honey field; bots that fill it are shown the
       // thanks and nothing is sent. FormSubmit also drops any message with it filled.
@@ -164,8 +178,21 @@
             btn.setAttribute('aria-label', 'Copy email address');
           }, 1800);
         };
+        const failed = function () {
+          if (text) text.textContent = 'Copy failed';
+          btn.setAttribute('aria-label', 'Copy failed — please copy manually');
+          btn.title = 'Copy failed — please copy manually';
+          clearTimeout(reset);
+          reset = setTimeout(function () {
+            if (text) text.textContent = 'Copy';
+            btn.setAttribute('aria-label', 'Copy email address');
+            btn.removeAttribute('title');
+          }, 2600);
+        };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(value).then(done, function () {});
+          navigator.clipboard.writeText(value).then(done, failed);
+        } else {
+          failed();
         }
       });
     });

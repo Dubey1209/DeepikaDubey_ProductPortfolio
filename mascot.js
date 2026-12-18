@@ -167,17 +167,6 @@
     return Date.now();
   }
 
-  // Decoded up front: a layer at opacity 0 is not painted, so the first time a
-  // sheet was needed it could arrive a frame late and flash empty.
-  var decoded = [layerA, layerB].map(function (layer) {
-    var match = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(layer).backgroundImage);
-    if (!match) return null;
-    var img = new Image();
-    img.src = match[1];
-    if (img.decode) img.decode().catch(function () {});
-    return img;
-  });
-
   // ---- frames ---------------------------------------------------------------
 
   function makeLayer() {
@@ -313,32 +302,15 @@
     if (!running) return;
     this.running = null;
     var now = this.layers.map(function (layer) {
-      var cs = getComputedStyle(layer);
-      return [cs.opacity, cs.getPropertyValue('--face-sx'), cs.getPropertyValue('--face-sy')];
+      return getComputedStyle(layer).opacity;
     });
     running.forEach(function (a) {
       a.cancel();
     });
-    var follow = this.follow;
     this.layers.forEach(function (layer, i) {
-      layer.style.opacity = now[i][0];
-      if (follow) {
-        layer.style.setProperty('--face-sx', now[i][1] || '0%');
-        layer.style.setProperty('--face-sy', now[i][2] || '0%');
-      }
+      layer.style.opacity = now[i];
     });
   };
-
-  // Where the face sits in a frame, relative to the centre direction frame
-  // (FACE_OFFSET, % of the box). Reaction frames are aligned onto the centre.
-  function faceAt(key) {
-    if (key.indexOf('look:') !== 0) return [0, 0];
-    return FACE_OFFSET[+key.slice(5)] || [0, 0];
-  }
-
-  function shiftOf(layer, prop) {
-    return parseFloat(layer.style.getPropertyValue(prop)) || 0;
-  }
 
   Pair.prototype.show = function (sheet, index, ms) {
     var key = sheet + ':' + index;
@@ -351,25 +323,10 @@
       if (!incoming || +layer.style.opacity < +incoming.style.opacity) incoming = layer;
     });
     var previous = this.key ? this.front : null;
-    var previousKey = this.key;
     this.front = incoming;
     this.key = key;
     paint(incoming, sheet, index);
     incoming.faceKey = key;
-    if (this.follow) {
-      // The incoming frame starts with its face where the visible one's face
-      // is now, so the two never show as a double face mid-fade.
-      var to = faceAt(key);
-      var startX = 0;
-      var startY = 0;
-      if (previous && previousKey) {
-        var was = faceAt(previousKey);
-        startX = (was[0] - to[0]) * FOLLOW + shiftOf(previous, '--face-sx');
-        startY = (was[1] - to[1]) * FOLLOW + shiftOf(previous, '--face-sy');
-      }
-      incoming.style.setProperty('--face-sx', startX + '%');
-      incoming.style.setProperty('--face-sy', startY + '%');
-    }
     // Newest on top, the one it replaces just below, anything older beneath.
     this.layers.forEach(function (layer) {
       layer.style.zIndex = String(layer === incoming ? self.z + 2 : layer === previous ? self.z + 1 : self.z);
@@ -426,29 +383,6 @@
       }));
     });
 
-    // Every face on screen glides to where the incoming frame's face rests,
-    // the way a head carries the face round as it turns.
-    if (this.follow && incoming) {
-      var to = faceAt(incoming.faceKey || '');
-      [incoming].concat(outgoing).forEach(function (layer) {
-        var at = faceAt(layer.faceKey || '');
-        var endX = layer === incoming ? 0 : (to[0] - at[0]) * FOLLOW;
-        var endY = layer === incoming ? 0 : (to[1] - at[1]) * FOLLOW;
-        var fromX = shiftOf(layer, '--face-sx');
-        var fromY = shiftOf(layer, '--face-sy');
-        layer.style.setProperty('--face-sx', endX + '%');
-        layer.style.setProperty('--face-sy', endY + '%');
-        if (!animate || (fromX === endX && fromY === endY)) return;
-        anims.push(layer.animate([
-          { '--face-sx': fromX + '%', '--face-sy': fromY + '%' },
-          { '--face-sx': endX + '%', '--face-sy': endY + '%' },
-        ], {
-          duration: ms,
-          easing: 'cubic-bezier(0.45, 0, 0.25, 1)',
-          fill: 'backwards',
-        }));
-      });
-    }
     if (!anims.length) return;
 
     var self = this;
@@ -458,14 +392,7 @@
     }, function () {});
   };
 
-  // How much of the face's travel between two frames the layers make up while
-  // they cross-fade. All of it would line the faces up exactly but slide the
-  // shoulders, which stay put in a real turn, by as much; most of it keeps the
-  // eyes and mouth together and the body's drift small.
-  var FOLLOW = 0.8;
-
   var body = new Pair([layerA, layerB, layerC], 1, 'look:' + CENTRE);
-  body.follow = !reducedMotion;
   layerA.faceKey = 'look:' + CENTRE;
   var face = new Pair([makeLayer(), makeLayer(), makeLayer()], 3, '');
   face.through = true;
@@ -659,7 +586,7 @@
     nudge(0, 0.06);
     if (front) {
       face.show('react', happy ? GIGGLE : BLINK, happy ? HAPPY_MS[0] : LID_DOWN_MS);
-      setTimeout(function () {
+    setTimeout(function () {
         if (reacting < 0) face.hide(happy ? HAPPY_MS[2] : LID_UP_MS);
       }, happy ? HAPPY_MS[1] : LID_DOWN_MS + LID_REST_MS);
       return true;
@@ -880,7 +807,7 @@
     var speed = vel.x * SHIFT_X;
     var tilt = Math.max(-MAX_TILT, Math.min(MAX_TILT, speed * TILT * 60));
 
-    if (!visible) {
+    if (!visible || document.hidden) {
       var dpr = window.devicePixelRatio || 1;
       pos.x = target.x;
       pos.y = target.y;
@@ -956,10 +883,12 @@
 
   var bubble = document.createElement('span');
   bubble.className = 'atelier-mascot-bubble';
-  bubble.setAttribute('aria-hidden', 'true');
+  bubble.setAttribute('aria-live', 'polite');
+  bubble.setAttribute('aria-atomic', 'true');
   var cloud = document.createElement('span');
   cloud.className = 'atelier-mascot-cloud';
   var cloudSvg = svgNode('svg', 'atelier-mascot-cloud-art');
+  cloudSvg.setAttribute('aria-hidden', 'true');
   var cloudShade = svgNode('path', 'atelier-mascot-cloud-shade');
   var cloudLine = svgNode('path', 'atelier-mascot-cloud-line');
   var puffs = [svgNode('g', 'atelier-mascot-puff is-near'), svgNode('g', 'atelier-mascot-puff is-far')];
@@ -3187,6 +3116,12 @@
     clearTimeout(blinkTimer);
     clearTimeout(breezeTimer);
     clearTimeout(idleTimer);
+    clearTimeout(snoreTimer);
+    clearTimeout(wokeTimer);
+    clearTimeout(reactTimer);
+    clearTimeout(bubbleTimer);
+    momentTimers.forEach(clearTimeout);
+    momentTimers = [];
     clearIdleSteps();
     idling = false;
   }
@@ -3374,7 +3309,7 @@
     beats.forEach(function (beat, i) {
       var hold = holdFor(beat.text);
       var last = i === beats.length - 1;
-      setTimeout(function () {
+      momentTimers.push(setTimeout(function () {
         // Each beat outlasts its own words so the next one takes over from
         // it, rather than her flicking back to her normal face in between.
         react(beat.face, last ? hold : hold + 600);
@@ -3382,12 +3317,12 @@
         clearTimeout(blushTimer);
         el.classList.toggle('is-blushing', !!beat.blush);
         if (beat.fx) burst(beat.fx);
-      }, at);
+      }, at));
       at += hold + 280;
     });
-    setTimeout(function () {
+    momentTimers.push(setTimeout(function () {
       el.classList.remove('is-blushing');
-    }, at);
+    }, at));
   }
 
   document.addEventListener('portfolio-unlocked', function (e) {

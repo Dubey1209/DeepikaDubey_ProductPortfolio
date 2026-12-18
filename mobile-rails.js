@@ -8,37 +8,56 @@
   'use strict';
 
   var SWIPE = 48;
+  var mounted = false;
+  var cleanups = [];
 
   function watch(target, flag) {
-    if (!('IntersectionObserver' in window)) { flag.classList.add('is-live'); return; }
-    new IntersectionObserver(function (entries) {
+    if (!('IntersectionObserver' in window)) {
+      flag.classList.add('is-live');
+      return function () {};
+    }
+    var io = new IntersectionObserver(function (entries) {
       flag.classList.toggle('is-live', entries[0].isIntersecting);
-    }, { threshold: 0.45 }).observe(target);
+    }, { threshold: 0.45 });
+    io.observe(target);
+    return function () { io.disconnect(); };
   }
 
   // Horizontal drag helper that leaves vertical scrolling to the browser.
   function drag(el, on) {
     var x0 = 0, y0 = 0, dx = 0, active = false, sideways = false;
-    el.addEventListener('pointerdown', function (e) {
+    function onDown(e) {
       if (e.button) return;
       active = true; sideways = false; dx = 0;
       x0 = e.clientX; y0 = e.clientY;
       if (on.start) on.start(e);
-    });
-    el.addEventListener('pointermove', function (e) {
+    }
+    function onMove(e) {
       if (!active) return;
       dx = e.clientX - x0;
       if (!sideways && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) sideways = true;
       if (sideways && on.move) on.move(dx);
-    });
+    }
     function end(e, cancelled) {
       if (!active) return;
       active = false;
       if (on.end) on.end(cancelled ? 0 : dx, !cancelled && !sideways && Math.abs(dx) < 8, e);
     }
-    el.addEventListener('pointerup', function (e) { end(e, false); });
-    el.addEventListener('pointercancel', function (e) { end(e, true); });
-    el.addEventListener('pointerleave', function (e) { if (active && e.pointerType === 'mouse') end(e, false); });
+    function onUp(e) { end(e, false); }
+    function onCancel(e) { end(e, true); }
+    function onLeave(e) { if (active && e.pointerType === 'mouse') end(e, false); }
+    el.addEventListener('pointerdown', onDown);
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerup', onUp);
+    el.addEventListener('pointercancel', onCancel);
+    el.addEventListener('pointerleave', onLeave);
+    return function () {
+      el.removeEventListener('pointerdown', onDown);
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerup', onUp);
+      el.removeEventListener('pointercancel', onCancel);
+      el.removeEventListener('pointerleave', onLeave);
+    };
   }
 
   function deck(list) {
@@ -83,7 +102,7 @@
       }, 380);
     }
 
-    drag(list, {
+    var offDrag = drag(list, {
       start: function () { foot.classList.add('is-held'); },
       move: function (dx) {
         var top = cards[order[0]];
@@ -106,8 +125,22 @@
     });
 
     foot.addEventListener('animationend', function () { next(1); });
-    watch(list, foot);
+    var offWatch = watch(list, foot);
     paint();
+
+    cleanups.push(function () {
+      offDrag();
+      offWatch();
+      foot.remove();
+      list.classList.remove('m-deck');
+      cards.forEach(function (c) {
+        c.removeAttribute('data-pos');
+        c.classList.remove('is-dragging', 'is-leaving');
+        c.style.removeProperty('--dx');
+        c.style.removeProperty('--rot');
+        c.style.removeProperty('--fly');
+      });
+    });
   }
 
   function tabs(grid) {
@@ -151,15 +184,26 @@
       current = i;
     }
 
-    drag(grid, {
+    var offDrag = drag(grid, {
       end: function (dx) {
         if (Math.abs(dx) > SWIPE) { bar.classList.add('is-manual'); show(current + (dx < 0 ? 1 : -1)); }
       },
     });
 
     bar.addEventListener('animationend', function () { show(current + 1); });
-    watch(grid, bar);
+    var offWatch = watch(grid, bar);
     show(0);
+
+    cleanups.push(function () {
+      offDrag();
+      offWatch();
+      bar.remove();
+      grid.classList.remove('m-tabs');
+      cards.forEach(function (c) {
+        c.classList.remove('is-on');
+        c.style.removeProperty('--from');
+      });
+    });
   }
 
   function stories(wrap) {
@@ -200,7 +244,7 @@
       return wasHeld;
     }
 
-    drag(wrap, {
+    var offDrag = drag(wrap, {
       start: function () {
         holdTimer = setTimeout(function () {
           wrap.classList.add('is-held');
@@ -218,11 +262,35 @@
     });
 
     bars.addEventListener('animationend', function () { show(current + 1); });
-    watch(wrap, bars);
+    var offWatch = watch(wrap, bars);
     show(0);
+
+    cleanups.push(function () {
+      clearTimeout(holdTimer);
+      offDrag();
+      offWatch();
+      bars.remove();
+      hint.remove();
+      wrap.classList.remove('m-stories', 'is-held');
+      cards.forEach(function (c) { c.classList.remove('is-on'); });
+    });
+  }
+
+  function teardown() {
+    if (!mounted) return;
+    mounted = false;
+    while (cleanups.length) {
+      cleanups.pop()();
+    }
   }
 
   function init() {
+    if (window.innerWidth > 640) {
+      teardown();
+      return;
+    }
+    if (mounted) return;
+    mounted = true;
     var notes = document.querySelector('.atelier-about-notes');
     var skills = document.querySelector('.atelier-skills-grid');
     var facts = document.querySelector('.atelier-notes');
@@ -230,6 +298,12 @@
     if (skills) tabs(skills);
     if (facts) stories(facts);
   }
+
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(init, 200);
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
