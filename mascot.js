@@ -911,6 +911,7 @@
   // rectangle (a superellipse), joined by arcs that bulge outward. The bumps
   // vary a little, seeded by the text so the same line keeps the same cloud.
   function cloudPath(w, h, text) {
+    text = text || '';
     var seed = 7;
     for (var c = 0; c < text.length; c += 1) seed = (seed * 31 + text.charCodeAt(c)) % 233280;
     function rand() {
@@ -946,6 +947,7 @@
     }
     return d + 'Z';
   }
+  window.atelierCloudPath = cloudPath;
 
   function drawCloud(text) {
     var w = cloud.offsetWidth, h = cloud.offsetHeight;

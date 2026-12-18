@@ -190,9 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
     syncTopBtn();
   }
-});
 
-document.addEventListener('DOMContentLoaded', () => {
   initExperienceShowcase();
 });
 
@@ -334,6 +332,7 @@ function initExperienceShowcase() {
   function carryCursor(host) {
     document.querySelectorAll('.fx-cursor').forEach(function (c) { host.appendChild(c); });
   }
+  window.carryCursor = carryCursor;
 
   function open() {
     if (dialog.open) return;

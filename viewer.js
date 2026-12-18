@@ -11,6 +11,7 @@
 // the next project in the row is a tap away. Back, Escape, the backdrop and
 // a drag down on the header close it; Ctrl/Cmd-click still opens a new tab.
 (function () {
+  /* carryCursor is defined in script.js and shared via window scope */
   var reader = document.getElementById('case-reader');
   if (!reader || typeof reader.showModal !== 'function') return;
 
@@ -340,16 +341,12 @@
 
   // ---- open and close ---------------------------------------------------------
 
-  function carryCursor(host) {
-    document.querySelectorAll('.fx-cursor').forEach(function (c) { host.appendChild(c); });
-  }
-
   function open(it, v) {
     lastFocus = document.activeElement;
     showItem(it, v);
     if (reader.open) return;
     reader.showModal();
-    carryCursor(reader);
+    if (window.carryCursor) window.carryCursor(reader);
     html.classList.add('is-dialog-open');
     if (window.atelierLenis) window.atelierLenis.stop();
     // Back closes the sheet rather than leaving the page.
@@ -399,7 +396,7 @@
     mount('');
     repoBox.innerHTML = '';
     html.classList.remove('is-dialog-open', 'fx-text');
-    carryCursor(document.body);
+    if (window.carryCursor) window.carryCursor(document.body);
     if (window.atelierLenis) window.atelierLenis.start();
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   });

@@ -130,7 +130,7 @@ a {
 .btn-primary,
 .btn-outline {
   transition:
-    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s var(--ease-out),
     box-shadow 0.35s ease,
     filter 0.3s ease;
 }
@@ -185,10 +185,10 @@ body.dark-theme .theme-toggle-btn:focus-visible {
   background: var(--card);
   border: 1.5px solid var(--ink);
   border-radius: 16px;
-  box-shadow: 5px 6px 0 var(--ink);
+  box-shadow: var(--shadow-md);
   transition:
     opacity 0.32s ease,
-    transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.32s var(--ease-out),
     visibility 0.32s;
   z-index: 30;
 }
@@ -229,8 +229,8 @@ body.dark-theme .theme-toggle-btn:focus-visible {
 .projects-section .project-card,
 .case-studies-section .project-card {
   transition:
-    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    transform 0.55s var(--ease-out),
+    box-shadow 0.55s var(--ease-out);
 }
 
 /* Project cards: same category colour on every card.
@@ -253,9 +253,9 @@ body.dark-theme .theme-toggle-btn:focus-visible {
   color: #fff;
   font-weight: 600;
   font-size: 0.95rem;
-  z-index: 10002;
+  z-index: var(--z-modal);
   transform: translateX(calc(100% + 28px));
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.5s var(--ease-out);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
 }
 
@@ -333,6 +333,18 @@ body.dark-theme .theme-toggle-btn:focus-visible {
   --spin: #c45c26;
   --card: #fffaf3;
   --shadow: 10px 14px 0 #1a1713;
+  --shadow-sm: 3px 4px 0 var(--ink);
+  --shadow-md: 6px 8px 0 var(--ink);
+  --shadow-lg: 9px 12px 0 var(--ink);
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-nav: 200;
+  --z-drawer: 300;
+  --z-modal: 400;
+  --z-lock: 500;
+  --z-cursor: 600;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
   --sans: 'Outfit', sans-serif;
   --serif: 'Fraunces', serif;
 }
@@ -352,6 +364,9 @@ body.dark-theme {
   --spin: #f0c36a;
   --card: #221c18;
   --shadow: 10px 14px 0 #000;
+  --shadow-sm: 3px 4px 0 var(--ink);
+  --shadow-md: 6px 8px 0 var(--ink);
+  --shadow-lg: 9px 12px 0 var(--ink);
 }
 
 html.atelier,
@@ -419,7 +434,7 @@ html.atelier .skip-link {
   position: fixed;
   top: 0.75rem;
   left: 0.75rem;
-  z-index: 10000;
+  z-index: var(--z-modal);
   padding: 0.6rem 1rem;
   border-radius: 0.6rem;
   background: var(--ink);
@@ -695,7 +710,7 @@ html.atelier .atelier-about-flow li:not(:last-child)::after {
 
 html.atelier .atelier-about-flow li:hover {
   translate: 0 -2px;
-  box-shadow: 3px 4px 0 var(--ink);
+  box-shadow: var(--shadow-sm);
 }
 
 html.atelier .atelier-about-flow li.is-ask {
@@ -915,7 +930,7 @@ html.atelier .atelier-about-notes li:hover {
   rotate: 0deg;
   translate: 0 -4px;
   border-color: var(--ink);
-  box-shadow: 6px 8px 0 var(--ink);
+  box-shadow: var(--shadow-md);
 }
 
 html.atelier .atelier-about-notes li::before {
@@ -1777,7 +1792,7 @@ html.atelier .atelier-mascot-bubble {
   transform-origin: 0% 100%;
   transition:
     opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.34, 1.5, 0.5, 1);
+    transform 0.7s var(--ease-spring);
 }
 
 html.atelier .atelier-mascot-bubble.is-in {
@@ -2002,12 +2017,12 @@ html.atelier .atelier-skill-card {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), border-color 0.35s ease;
 }
 
 html.atelier .atelier-skill-card:hover {
   transform: translateY(-4px);
-  box-shadow: 6px 8px 0 var(--ink);
+  box-shadow: var(--shadow-md);
   border-color: var(--ink);
 }
 
@@ -2100,10 +2115,10 @@ html.atelier .atelier-cert-sheet {
   border: 1.5px solid var(--line);
   border-radius: 0.7rem;
   background: var(--card);
-  box-shadow: 7px 9px 0 var(--ink);
+  box-shadow: var(--shadow-md);
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+  transition: transform 0.55s var(--ease-out), box-shadow 0.45s ease;
 }
 
 html.atelier .atelier-cert-sheet img {
@@ -2122,7 +2137,7 @@ html.atelier .atelier-cert-sheet:nth-child(4) { transform: rotate(4deg) translat
 html.atelier .atelier-cert-sheet.is-active {
   transform: rotate(-1.4deg) translate(0, 0) scale(1.02);
   z-index: 8;
-  box-shadow: 9px 11px 0 var(--ink);
+  box-shadow: var(--shadow-lg);
 }
 
 /* On touch screens the slivers of the sheets behind are too thin to tap
@@ -2263,7 +2278,7 @@ html.atelier .atelier-edu-stat {
 
 html.atelier .atelier-edu-stat:hover {
   transform: translateY(-4px);
-  box-shadow: 6px 8px 0 var(--ink);
+  box-shadow: var(--shadow-md);
   border-color: var(--ink);
 }
 
@@ -2421,7 +2436,7 @@ html.atelier .atelier-degree-sheet {
   border: 1.5px solid var(--ink);
   border-radius: 3px;
   background: #fff;
-  box-shadow: 8px 10px 0 var(--ink);
+  box-shadow: var(--shadow-lg);
 }
 
 html.atelier .atelier-degree-sheet img {
@@ -2701,7 +2716,7 @@ html.atelier .atelier-exp-paper {
 
 html.atelier .atelier-exp-item.is-open .atelier-exp-paper {
   display: block;
-  box-shadow: 6px 8px 0 var(--ink);
+  box-shadow: var(--shadow-md);
   border-color: var(--ink);
 }
 
@@ -2850,7 +2865,7 @@ html.atelier .atelier-note--wide {
 
 html.atelier .atelier-note:hover {
   transform: translateY(-4px);
-  box-shadow: 6px 8px 0 var(--ink);
+  box-shadow: var(--shadow-md);
   border-color: var(--ink);
 }
 
@@ -2952,7 +2967,7 @@ html.atelier .atelier-essay {
   padding: 1.7rem 1.65rem 1.55rem;
   text-decoration: none;
   color: inherit;
-  box-shadow: 8px 10px 0 var(--ink);
+  box-shadow: var(--shadow-lg);
   transform: rotate(1.4deg);
   transform-origin: center center;
   transition: transform 0.28s ease, box-shadow 0.28s ease;
@@ -2962,7 +2977,7 @@ html.atelier .atelier-essay {
 html.atelier .atelier-essay:hover,
 html.atelier .atelier-essay:focus-visible {
   transform: rotate(0deg) translateY(-4px);
-  box-shadow: 10px 14px 0 var(--ink);
+  box-shadow: var(--shadow-lg);
 }
 
 html.atelier .atelier-essay:focus-visible {
@@ -3213,7 +3228,7 @@ html.atelier .atelier-contact-form {
   padding: 1.45rem 1.45rem 1.5rem;
   max-width: none;
   width: 100%;
-  box-shadow: 6px 8px 0 var(--ink);
+  box-shadow: var(--shadow-md);
   transition: none;
 }
 
@@ -3470,7 +3485,7 @@ html.atelier .story-btn-hint {
   background-image: none !important;
   border: 1.5px solid var(--ink) !important;
   border-radius: 1rem !important;
-  box-shadow: 5px 6px 0 var(--ink) !important;
+  box-shadow: var(--shadow-md) !important;
   padding: 0.7rem 0.95rem 0.75rem !important;
   font-size: 0.82rem !important;
   font-weight: 500 !important;
@@ -3479,8 +3494,8 @@ html.atelier .story-btn-hint {
   max-width: min(220px, 78vw);
   transform: translateX(-50%) translateY(10px);
   transition:
-    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out),
     visibility 0.4s;
 }
 
@@ -3529,7 +3544,7 @@ html.atelier .dropdown-content {
   background: var(--card) !important;
   border: 1.5px solid var(--line);
   border-radius: 12px;
-  box-shadow: 6px 8px 0 var(--ink);
+  box-shadow: var(--shadow-md);
 }
 
 html.atelier .dropdown-content a {
@@ -3678,7 +3693,7 @@ html.atelier .interactive-card:nth-child(n):hover {
   background: var(--card) !important;
   background-image: none !important;
   transform: translateY(-4px) !important;
-  box-shadow: 7px 9px 0 var(--ink) !important;
+  box-shadow: var(--shadow-md) !important;
   border-color: var(--ink) !important;
   filter: none !important;
 }
@@ -3926,7 +3941,7 @@ html.atelier .story-aside {
   background: var(--card);
   border: 1.5px solid var(--line);
   border-radius: 1.15rem;
-  box-shadow: 6px 8px 0 var(--ink);
+  box-shadow: var(--shadow-md);
 }
 
 html.atelier .story-aside p {
@@ -4110,7 +4125,7 @@ body.work-modal-open {
 .work-modal {
   position: fixed;
   inset: 0;
-  z-index: 12000;
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4142,7 +4157,7 @@ body.work-modal-open {
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(28px) saturate(1.2);
   -webkit-backdrop-filter: blur(28px) saturate(1.2);
-  animation: workModalIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: workModalIn 0.32s var(--ease-out);
 }
 
 html.atelier:has(body.dark-theme) .work-modal-panel,
@@ -4342,7 +4357,7 @@ html.atelier .lock-porch {
   position: relative;
   width: 15.5rem;
   padding-bottom: 1.6rem;
-  animation: lockRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: lockRise 0.9s var(--ease-out) both;
 }
 
 html.atelier body.dark-theme .lock-porch {
@@ -4541,7 +4556,7 @@ html.atelier .lock-plate-name.is-empty {
 }
 
 html.atelier .lock-plate.is-stamp {
-  animation: lockStamp 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: lockStamp 0.35s var(--ease-spring);
 }
 
 @keyframes lockStamp {
@@ -4955,7 +4970,7 @@ html.atelier .lock-steps i {
   background: color-mix(in srgb, var(--ink) 38%, transparent);
   opacity: 0;
   scale: 0.4;
-  transition: opacity 0.25s ease, scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: opacity 0.25s ease, scale 0.35s var(--ease-spring);
 }
 
 html.atelier .lock-steps i:nth-child(odd) {
@@ -5061,7 +5076,7 @@ html.atelier .lock-say {
   scale: 0.85;
   translate: 8px 10px;
   transform-origin: 100% 100%;
-  transition: opacity 0.25s ease, scale 0.5s cubic-bezier(0.34, 1.5, 0.5, 1), translate 0.5s cubic-bezier(0.34, 1.5, 0.5, 1);
+  transition: opacity 0.25s ease, scale 0.5s var(--ease-spring), translate 0.5s var(--ease-spring);
 }
 
 html.atelier .lock-say.is-in {
@@ -5255,12 +5270,12 @@ html.atelier .lock-glow {
 html.atelier .portfolio-lock.is-opening .lock-glow {
   opacity: 1;
   scale: 1.5;
-  transition: opacity 0.3s ease, scale 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.3s ease, scale 0.8s var(--ease-out);
   animation: none;
 }
 
 html.atelier .lock-content > :not(.lock-title) {
-  animation: lockRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: lockRise 0.8s var(--ease-out) both;
 }
 
 html.atelier .lock-content > .lock-stop { animation-delay: 0.15s; }
@@ -5353,7 +5368,7 @@ html.atelier .portfolio-lock .lock-field #visitor-name::placeholder {
 
 html.atelier .portfolio-lock .lock-field #visitor-name:focus {
   border-color: var(--ink) !important;
-  box-shadow: 3px 4px 0 var(--ink) !important;
+  box-shadow: var(--shadow-sm) !important;
 }
 
 html.atelier .portfolio-lock .unlock-form {
@@ -5382,7 +5397,7 @@ html.atelier .lock-input-group::after {
   background: var(--spin);
   scale: 0 1;
   transform-origin: left center;
-  transition: scale 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: scale 0.5s var(--ease-out);
 }
 
 html.atelier .lock-input-group:focus-within::after {
@@ -5402,7 +5417,7 @@ html.atelier .lock-title.is-set .fx-ch {
    first paint, so it never waits on the deferred scripts (it is the lock
    screen's largest paint). */
 html.atelier .lock-title .fx-ch > span {
-  animation: lockCharIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: lockCharIn 1.05s var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * 38ms);
 }
 
@@ -5504,7 +5519,7 @@ html.atelier .portfolio-lock .btn-arrow {
   overflow: hidden;
   opacity: 0;
   vertical-align: bottom;
-  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s, translate 0.3s;
+  transition: width 0.3s var(--ease-out), opacity 0.2s, translate 0.3s;
 }
 
 html.atelier .portfolio-lock .unlock-form.has-name .btn-arrow {
@@ -5608,7 +5623,7 @@ html.atelier .lock-note {
 }
 
 html.atelier .atelier-gate.is-opening {
-  animation: lockSheetOut 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  animation: lockSheetOut 0.5s var(--ease-out) forwards !important;
 }
 
 html.atelier .portfolio-lock.is-opening {
@@ -5638,7 +5653,7 @@ html.atelier .portfolio-lock.is-opening {
 }
 
 html.atelier #site-shell.is-revealing {
-  animation: lockSiteIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: lockSiteIn 0.9s var(--ease-out) both;
 }
 
 @keyframes lockSiteIn {
@@ -5655,7 +5670,7 @@ html.atelier .lock-notification {
   color: var(--ink) !important;
   border: 1.5px solid var(--ink) !important;
   border-radius: 0.9rem !important;
-  box-shadow: 5px 6px 0 var(--ink) !important;
+  box-shadow: var(--shadow-md) !important;
   font-family: var(--sans) !important;
   font-size: 0.9rem !important;
   font-weight: 500 !important;
@@ -6367,8 +6382,8 @@ html.atelier .fun-facts-section .atelier-notes {
 
 html.atelier .fun-facts-section .atelier-note {
   rotate: var(--note-tilt, 0deg);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, border-color 0.35s ease,
-    rotate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s ease, border-color 0.35s ease,
+    rotate 0.45s var(--ease-out);
 }
 
 html.atelier .fun-facts-section .atelier-note:nth-child(1) { --tape-x: 9%; --tape-r: -5deg; }
@@ -7089,11 +7104,11 @@ html.atelier .case-reader-pill {
   color: var(--ink) !important;
   text-decoration: none !important;
   white-space: nowrap;
-  transition: color 0.2s ease, background 0.2s ease, transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: color 0.2s ease, background 0.2s ease, transform 0.25s var(--ease-spring);
 }
 
 html.atelier .case-reader-out span[aria-hidden] {
-  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: transform 0.25s var(--ease-spring);
 }
 
 html.atelier .case-reader-out:hover,
@@ -7116,7 +7131,7 @@ html.atelier .case-reader-close {
   background: var(--card);
   color: var(--ink);
   font-size: 1.5rem;
-  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.2s ease, color 0.2s ease;
+  transition: transform 0.3s var(--ease-spring), background 0.2s ease, color 0.2s ease;
 }
 
 html.atelier .case-reader-close:hover,
@@ -7190,7 +7205,7 @@ html.atelier .case-reader-stage {
 html.atelier .case-reader[data-kind="site"] .case-reader-stage,
 html.atelier .case-reader[data-kind="figma"] .case-reader-stage {
   border: 1.5px solid var(--ink);
-  box-shadow: 5px 6px 0 var(--ink);
+  box-shadow: var(--shadow-md);
   margin-right: calc(1.25rem + 5px);
 }
 
@@ -7222,7 +7237,7 @@ html.atelier .case-reader-devices button {
   height: 30px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 999px;
   background: none;
   color: var(--muted);
   transition: background 0.2s ease, color 0.2s ease, transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
@@ -7307,8 +7322,8 @@ html.atelier .case-reader-frame {
   border-radius: 0;
   background: #fff;
   opacity: 0;
-  transition: opacity 0.5s ease, width 0.6s cubic-bezier(0.2, 0.9, 0.25, 1), top 0.6s cubic-bezier(0.2, 0.9, 0.25, 1),
-    height 0.6s cubic-bezier(0.2, 0.9, 0.25, 1), border-width 0.6s ease, border-radius 0.6s ease;
+  transition: opacity 0.5s ease, width 0.6s var(--ease-out), top 0.6s var(--ease-out),
+    height 0.6s var(--ease-out), border-width 0.6s ease, border-radius 0.6s ease;
 }
 
 html.atelier .case-reader-frame[hidden] { display: none; }
@@ -7393,7 +7408,7 @@ html.atelier .case-reader-paper {
   background: var(--card);
   border: 1.5px solid var(--ink);
   border-radius: 6px 22px 6px 6px;
-  box-shadow: 6px 8px 0 var(--ink);
+  box-shadow: var(--shadow-md);
   animation: case-reader-bob 2.4s ease-in-out infinite;
 }
 
@@ -7544,7 +7559,7 @@ html.atelier .case-reader-repo-card {
   background: var(--card);
   border: 1.5px solid var(--ink);
   border-radius: 16px;
-  box-shadow: 6px 7px 0 var(--ink);
+  box-shadow: var(--shadow-md);
 }
 
 html.atelier .case-reader-repo-path {
@@ -7610,7 +7625,7 @@ html.atelier .case-reader-repo-bar i {
   display: block;
   min-width: 3px;
   transform-origin: left;
-  animation: case-reader-grow 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  animation: case-reader-grow 0.9s var(--ease-out) both;
 }
 
 @keyframes case-reader-grow { from { transform: scaleX(0); } }
@@ -7775,7 +7790,7 @@ html.atelier .case-reader-step-arrow {
   border: 1.5px solid var(--ink);
   border-radius: 50%;
   font-size: 0.95rem;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.3s var(--ease-spring);
 }
 
 html.atelier .case-reader-step-text {
@@ -7953,7 +7968,7 @@ html.atelier .scroll-top-btn {
   visibility: hidden;
   pointer-events: none;
   translate: 0 12px;
-  transition: opacity 0.25s ease, visibility 0.25s, translate 0.3s cubic-bezier(0.2, 0.9, 0.25, 1),
+  transition: opacity 0.25s ease, visibility 0.25s, translate 0.3s var(--ease-out),
     background 0.2s, color 0.2s;
 }
 
@@ -8339,7 +8354,7 @@ html.atelier .cr {
     radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--h) 9%, transparent), transparent 55%),
     var(--card);
   color: var(--ink);
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease,
+  transition: transform 0.55s var(--ease-out), border-color 0.35s ease,
     box-shadow 0.45s ease, opacity 0.4s ease;
 }
 
@@ -8365,7 +8380,7 @@ html.atelier .cr-mark {
   color: var(--h);
   opacity: 0.07;
   pointer-events: none;
-  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: opacity 0.45s ease, transform 0.6s var(--ease-out);
 }
 
 html.atelier .cr:hover .cr-mark,
@@ -8391,7 +8406,7 @@ html.atelier .cr-logo {
   color: var(--h);
   font: 600 0.95rem/1 var(--serif);
   letter-spacing: -0.01em;
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s ease, color 0.35s ease;
+  transition: transform 0.45s var(--ease-out), background 0.35s ease, color 0.35s ease;
 }
 
 /* Real brand marks sit on white in both themes so their colours stay true. */
@@ -8465,7 +8480,7 @@ html.atelier .cr-go {
 html.atelier .cr-go svg {
   width: 13px;
   height: 13px;
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.45s var(--ease-out);
 }
 
 html.atelier .cr:hover .cr-go,
@@ -8826,7 +8841,7 @@ html.atelier a.cr-link {
 html.atelier a.cr-link svg {
   width: 10px;
   height: 10px;
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.35s var(--ease-out);
 }
 
 html.atelier a.cr-link:hover,
@@ -9077,7 +9092,7 @@ html.atelier .atelier-exp-row:hover {
 }
 
 html.atelier .atelier-exp-role {
-  transition: color 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.25s ease, transform 0.35s var(--ease-out);
 }
 
 html.atelier .atelier-exp-row:hover .atelier-exp-role {
@@ -9108,7 +9123,7 @@ html.atelier .atelier-exp-dur::before {
 }
 
 html.atelier .atelier-exp-toggle {
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.35s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease;
 }
 
 html.atelier .atelier-exp-row:hover .atelier-exp-toggle {
@@ -9142,12 +9157,12 @@ html.atelier .atelier-exp-item--now .atelier-exp-year::after {
 }
 
 html.atelier .atelier-exp-item.is-open .atelier-exp-paper {
-  animation: expRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: expRise 0.55s var(--ease-out) both;
 }
 
 html.atelier .atelier-exp-item.is-open .atelier-exp-body li,
 html.atelier .atelier-exp-item.is-open .atelier-exp-tags {
-  animation: expRise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: expRise 0.5s var(--ease-out) both;
 }
 
 html.atelier .atelier-exp-item.is-open .atelier-exp-body li:nth-child(1) { animation-delay: 0.08s; }
@@ -9164,7 +9179,7 @@ html.atelier .atelier-exp-item.is-open .atelier-exp-tags { animation-delay: 0.36
 }
 
 html.atelier .atelier-exp-body li {
-  transition: padding-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: padding-left 0.3s var(--ease-out);
 }
 
 html.atelier .atelier-exp-body li::before {
@@ -9173,7 +9188,7 @@ html.atelier .atelier-exp-body li::before {
   top: 1.25rem;
   border-radius: 2px;
   background: var(--accent);
-  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: width 0.3s var(--ease-out);
 }
 
 html.atelier .atelier-exp-body li:hover {
@@ -9236,7 +9251,7 @@ html.atelier .atelier-exp-mark {
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.35s var(--ease-out);
 }
 
 html.atelier .atelier-exp-mark--parse {
@@ -9379,7 +9394,7 @@ html.atelier .atelier-exp-logo {
   border-radius: 0.85rem;
   background: #fff;
   line-height: 0;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease;
 }
 
 html.atelier a.atelier-exp-logo:hover,
@@ -9429,7 +9444,7 @@ html.atelier .atelier-exp-logo--mono {
 }
 
 html.atelier .atelier-exp-item.is-open .atelier-exp-logo {
-  animation: expPop 0.6s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: expPop 0.6s 0.1s var(--ease-out) both;
 }
 
 @keyframes expPop {
@@ -9807,7 +9822,7 @@ html.atelier .atelier-contact-links a > span:first-child {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.35s var(--ease-out);
 }
 
 html.atelier .atelier-contact-ico {
@@ -9822,7 +9837,7 @@ html.atelier .atelier-contact-ico {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: background 0.3s ease, color 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: background 0.3s ease, color 0.3s ease, transform 0.35s var(--ease-out);
 }
 
 html.atelier .atelier-contact-leader {
@@ -9840,7 +9855,7 @@ html.atelier .atelier-contact-leader::after {
   border-bottom: 1.5px solid var(--accent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.5s var(--ease-out);
 }
 
 html.atelier .atelier-contact-links a > span:last-child {
@@ -9861,7 +9876,7 @@ html.atelier .atelier-contact-go {
   stroke-linejoin: round;
   opacity: 0;
   transform: translate(-0.3rem, 0.3rem);
-  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-out);
 }
 
 html.atelier .atelier-contact-links a:is(:hover, :focus-visible) > span:first-child {
@@ -9924,7 +9939,7 @@ html.atelier .atelier-contact-clip.is-copied {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 10%, transparent);
   color: var(--accent);
-  animation: contact-pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: contact-pop 0.4s var(--ease-out);
 }
 
 @keyframes contact-pop {
@@ -9933,12 +9948,12 @@ html.atelier .atelier-contact-clip.is-copied {
 
 /* Form: the card lifts a little while someone is writing in it. */
 html.atelier .atelier-contact-form {
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
 }
 
 html.atelier .atelier-contact-form:focus-within {
   transform: translate(-2px, -3px);
-  box-shadow: 9px 12px 0 var(--ink);
+  box-shadow: var(--shadow-lg);
 }
 
 html.atelier .atelier-contact-form label {
@@ -9955,7 +9970,7 @@ html.atelier .atelier-contact-form .form-group:has(:is(input, textarea):required
   margin-left: 0.4rem;
   color: var(--accent);
   letter-spacing: 0;
-  animation: contact-pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: contact-pop 0.4s var(--ease-out);
 }
 
 html.atelier body .contact-section input,
@@ -10015,7 +10030,7 @@ html.atelier .atelier-contact-starters button {
   color: var(--muted);
   font: 500 0.76rem/1.2 var(--sans);
   cursor: pointer;
-  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease-out);
 }
 
 html.atelier .atelier-contact-starters button:hover,
@@ -10028,7 +10043,7 @@ html.atelier .atelier-contact-starters button:focus-visible {
 
 html.atelier .atelier-contact-starters button.is-picked {
   background: color-mix(in srgb, var(--accent) 10%, transparent);
-  animation: contact-pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: contact-pop 0.4s var(--ease-out);
 }
 
 html.atelier body .contact-section button[type="submit"] {
@@ -10036,7 +10051,7 @@ html.atelier body .contact-section button[type="submit"] {
   align-items: center;
   gap: 0.55rem;
   overflow: hidden;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
 }
 
 html.atelier body .contact-section button[type="submit"]:hover {
@@ -10057,7 +10072,7 @@ html.atelier .form-btn-plane {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.4s var(--ease-out);
 }
 
 html.atelier .contact-section button[type="submit"]:hover .form-btn-plane {
@@ -10212,12 +10227,12 @@ html.atelier .contact-section button[type="submit"].is-sent .form-btn-plane {
   html.atelier body .atelier-contact-form {
     padding: 1.15rem 1.05rem 1.15rem;
     border-radius: 1rem;
-    box-shadow: 4px 5px 0 var(--ink);
+    box-shadow: var(--shadow-sm);
   }
 
   html.atelier body .atelier-contact-form:focus-within {
     transform: none;
-    box-shadow: 4px 5px 0 var(--ink);
+    box-shadow: var(--shadow-sm);
   }
 
   html.atelier body .atelier-contact-form h3 {
@@ -10386,13 +10401,13 @@ html.atelier .atelier-footer-logo {
     user-select: none;
     -webkit-user-select: none;
     cursor: grab;
-    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+    transition: transform 0.55s var(--ease-out), opacity 0.4s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
   }
 
   html.atelier body .m-deck > li[data-pos="0"] {
     z-index: 3;
     border-color: var(--ink);
-    box-shadow: 5px 6px 0 var(--ink);
+    box-shadow: var(--shadow-md);
     transform: translateX(var(--dx, 0px)) rotate(var(--rot, 0deg)) !important;
   }
 
@@ -10448,7 +10463,7 @@ html.atelier .atelier-footer-logo {
     overflow: hidden;
     border-radius: 999px;
     background: color-mix(in srgb, var(--ink) 18%, transparent);
-    transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: width 0.4s var(--ease-out);
   }
 
   .m-deck-dots span.is-on {
@@ -10567,14 +10582,14 @@ html.atelier .atelier-footer-logo {
     opacity: 0 !important;
     visibility: hidden;
     transform: translateX(calc(var(--from, 1) * 18px)) !important;
-    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.4s !important;
+    transition: opacity 0.4s ease, transform 0.5s var(--ease-out), visibility 0s linear 0.4s !important;
   }
 
   html.atelier body .m-tabs > .is-on {
     opacity: 1 !important;
     visibility: visible;
     transform: none !important;
-    transition: opacity 0.4s ease 0.05s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s, visibility 0s !important;
+    transition: opacity 0.4s ease 0.05s, transform 0.5s var(--ease-out) 0.05s, visibility 0s !important;
   }
 
   /* Fun facts: stories. Tap right for next, left for back, hold to pause. */
@@ -10629,14 +10644,14 @@ html.atelier .atelier-footer-logo {
     opacity: 0 !important;
     visibility: hidden;
     transform: scale(0.94) !important;
-    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.35s !important;
+    transition: opacity 0.35s ease, transform 0.5s var(--ease-out), visibility 0s linear 0.35s !important;
   }
 
   html.atelier body .m-stories > .is-on {
     opacity: 1 !important;
     visibility: visible;
     transform: none !important;
-    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s !important;
+    transition: opacity 0.35s ease, transform 0.5s var(--ease-out), visibility 0s !important;
   }
 
   html.atelier body .m-stories.is-held > .is-on {
@@ -10835,7 +10850,7 @@ html.atelier .nav-more {
   html.atelier body .navbar {
     --nav-shadow: var(--ink);
     padding: 0.3rem 0 !important;
-    transition: border-color 0.4s ease, background-color 0.4s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: border-color 0.4s ease, background-color 0.4s ease, transform 0.55s var(--ease-out) !important;
   }
 
   html.atelier body.dark-theme .navbar {
@@ -10859,7 +10874,7 @@ html.atelier .nav-more {
   html.atelier body .logo .logo-brace {
     display: inline-block;
     letter-spacing: 0;
-    transition: letter-spacing 0.4s cubic-bezier(0.34, 1.5, 0.5, 1);
+    transition: letter-spacing 0.4s var(--ease-spring);
   }
 
   html.atelier body .logo:hover .logo-brace {
@@ -10892,7 +10907,7 @@ html.atelier .nav-more {
     background: color-mix(in srgb, var(--ink) 7%, transparent);
     opacity: 0;
     transform: translate(var(--x, 0px), var(--y, 0px));
-    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+    transition: transform 0.45s var(--ease-out), width 0.45s var(--ease-out), opacity 0.25s ease;
     pointer-events: none;
   }
 
@@ -10957,7 +10972,7 @@ html.atelier .nav-more {
     border-radius: 1rem;
     box-shadow: 4px 5px 0 var(--nav-shadow);
     transform: translateX(-50%);
-    animation: nav-drop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: nav-drop 0.3s var(--ease-out);
   }
 
   html.atelier body .nav-links .dropdown-content::before {
@@ -10971,7 +10986,7 @@ html.atelier .nav-more {
 
   html.atelier body .nav-links .dropdown-content a {
     padding: 0.55rem 0.8rem !important;
-    border-radius: 0.65rem;
+    border-radius: 8px;
     color: var(--ink) !important;
     font-size: 0.86rem;
     transition: background-color 0.2s ease, padding 0.25s ease;
@@ -11011,7 +11026,7 @@ html.atelier .nav-more {
     box-shadow: inset 0 0 0 1.5px var(--ink);
     color: var(--ink) !important;
     font-weight: 600;
-    transition: transform 0.25s cubic-bezier(0.34, 1.5, 0.5, 1), background-color 0.25s ease, color 0.25s ease;
+    transition: transform 0.25s var(--ease-spring), background-color 0.25s ease, color 0.25s ease;
   }
 
   html.atelier body .nav-links > li.nav-cta > a:hover,
@@ -11024,7 +11039,7 @@ html.atelier .nav-more {
     content: '\2192';
     order: 2;
     display: inline-block;
-    transition: transform 0.3s cubic-bezier(0.34, 1.5, 0.5, 1);
+    transition: transform 0.3s var(--ease-spring);
   }
 
   html.atelier body .nav-links > li.nav-cta > a::after {
@@ -11132,7 +11147,7 @@ html.atelier .nav-menu-text small {
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.5, 0.5, 1);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.35s var(--ease-spring);
   }
 
   html.atelier body .nav-links .dropdown-content a:hover .nav-menu-ico,
@@ -11192,7 +11207,7 @@ html.atelier .home-title .hd-puff {
   background: var(--spin);
   opacity: 0;
   transform: translate(-50%, -50%);
-  animation: hd-puff var(--life, 500ms) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: hd-puff var(--life, 500ms) var(--ease-out) forwards;
 }
 
 @keyframes hd-puff {
@@ -11203,7 +11218,7 @@ html.atelier .home-title .hd-puff {
 html.atelier .home-title .hd-ring {
   border: 2px solid var(--spin);
   transform: translate(-50%, -50%) scale(1);
-  animation: hd-ring 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: hd-ring 0.7s var(--ease-out) forwards;
 }
 
 @keyframes hd-ring {

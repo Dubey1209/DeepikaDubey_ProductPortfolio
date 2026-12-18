@@ -125,25 +125,36 @@
       moveBallX = gsap.quickTo(ball, 'x', { duration: 0.3, ease: 'power3.out' });
       moveBallY = gsap.quickTo(ball, 'y', { duration: 0.3, ease: 'power3.out' });
     }
-    // Tiny glints shed along the way and on a click. Few and short-lived, so
-    // the trail reads as a shimmer rather than confetti.
-    var liveSparks = 0;
+    // Tiny glints shed along the way and on a click. Pooled nodes avoid
+    // creating/destroying DOM elements on every mousemove.
+    var sparkPool = [];
+    var POOL_SIZE = 20;
+    for (var pi = 0; pi < POOL_SIZE; pi += 1) {
+      var ps = document.createElement('span');
+      ps.className = 'fx-spark';
+      ps.setAttribute('aria-hidden', 'true');
+      ps.innerHTML = STAR;
+      ps.style.display = 'none';
+      document.body.appendChild(ps);
+      sparkPool.push(ps);
+    }
+    var poolIndex = 0;
     var sparkX = mx;
     var sparkY = my;
     function spark(x, y, dx, dy, size, life) {
-      if (liveSparks > 22) return;
-      var s = document.createElement('span');
-      s.className = 'fx-spark';
-      s.setAttribute('aria-hidden', 'true');
-      s.innerHTML = STAR;
+      var s = sparkPool[poolIndex % POOL_SIZE];
+      poolIndex += 1;
+      clearTimeout(s._hideTimer);
       s.style.cssText = '--x:' + x + 'px;--y:' + y + 'px;--dx:' + dx + 'px;--dy:' + dy + 'px;--s:' + size +
         'px;--r:' + Math.round(Math.random() * 180 - 90) + 'deg;animation-duration:' + life + 'ms';
-      (dot.parentNode || document.body).appendChild(s);
-      liveSparks += 1;
-      s.addEventListener('animationend', function () {
-        s.remove();
-        liveSparks -= 1;
-      });
+      s.style.display = '';
+      s.style.animation = 'none';
+      void s.offsetWidth;
+      s.style.animation = '';
+      s.style.animationDuration = life + 'ms';
+      s._hideTimer = setTimeout(function () {
+        s.style.display = 'none';
+      }, life || 700);
     }
     function quiet() {
       return html.classList.contains('fx-text') || html.classList.contains('fx-view');
@@ -237,21 +248,6 @@
       magnetic(el, 0.28, false);
     });
 
-    function drift(el, amount) {
-      if (!el) return;
-      var parent = el.parentElement || el;
-      parent.addEventListener('mousemove', function (e) {
-        var r = el.getBoundingClientRect();
-        el.style.setProperty('--fx-x', (((e.clientX - (r.left + r.width / 2)) / r.width) * amount) + 'px');
-        el.style.setProperty('--fx-y', (((e.clientY - (r.top + r.height / 2)) / r.height) * amount) + 'px');
-        el.style.setProperty('--fx-s', '1.07');
-      });
-      parent.addEventListener('mouseleave', function () {
-        el.style.setProperty('--fx-x', '0px');
-        el.style.setProperty('--fx-y', '0px');
-        el.style.setProperty('--fx-s', '1');
-      });
-    }
     magFn = magnetic;
   }
 
@@ -890,18 +886,7 @@
     document.addEventListener('portfolio-unlocked', function () {
       setTimeout(startPageMotion, 40);
     }, { once: true });
-    // Guard against waiting indefinitely if the lock is dismissed without firing the event.
-    var unlockGuard = setInterval(function () {
-      if (!document.body.classList.contains('portfolio-is-locked') ||
-          document.documentElement.classList.contains('is-unlocked')) {
-        clearInterval(unlockGuard);
-        startPageMotion();
-      }
-    }, 500);
-    document.addEventListener('portfolio-unlocked', function () {
-      clearInterval(unlockGuard);
-    }, { once: true });
   } else {
-    startPageMotion();
+    setTimeout(startPageMotion, 100);
   }
 })();

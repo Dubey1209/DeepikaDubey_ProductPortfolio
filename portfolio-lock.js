@@ -173,38 +173,13 @@ class PortfolioLock {
     words.className = 'lock-say-text';
     bubble?.append(svg, words);
 
-    const cloudPath = (w, h) => {
-      const a = w / 2, b = h / 2, n = 3.2, steps = 200;
-      const pts = [], lens = [0];
-      for (let i = 0; i <= steps; i++) {
-        const t = (i / steps) * Math.PI * 2 + 2.2;
-        const c = Math.cos(t), s = Math.sin(t);
-        pts.push([a + a * Math.sign(c) * Math.abs(c) ** (2 / n), b + b * Math.sign(s) * Math.abs(s) ** (2 / n)]);
-        if (i) lens.push(lens[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-      }
-      const count = Math.max(8, Math.round(lens[steps] / 24));
-      const step = lens[steps] / count;
-      const marks = [];
-      for (let k = 0, j = 0; k < count; k++) {
-        const at = k * step;
-        while (j < steps && lens[j + 1] < at) j++;
-        const f = (at - lens[j]) / (lens[j + 1] - lens[j] || 1);
-        marks.push([pts[j][0] + (pts[j + 1][0] - pts[j][0]) * f, pts[j][1] + (pts[j + 1][1] - pts[j][1]) * f]);
-      }
-      let d = `M${marks[0][0].toFixed(1)} ${marks[0][1].toFixed(1)}`;
-      for (let m = 1; m <= count; m++) {
-        const p = marks[m % count], q = marks[m - 1];
-        const r = Math.hypot(p[0] - q[0], p[1] - q[1]) * (0.56 + (m % 3) * 0.04);
-        d += `A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
-      }
-      return `${d}Z`;
-    };
     const drawCloud = () => {
       const w = bubble.offsetWidth, h = bubble.offsetHeight;
       const centred = getComputedStyle(bubble).getPropertyValue('--tail').trim() === 'centre';
       const x = centred ? w * 0.5 : w * 0.8;
       const spots = [[x, h + 10, 4], [x + (centred ? 0 : 7), h + 19, 2.5]];
-      parts[0].forEach((p) => p.setAttribute('d', cloudPath(w, h)));
+      const d = window.atelierCloudPath ? window.atelierCloudPath(w, h, words.textContent || '') : '';
+      if (d) parts[0].forEach((p) => p.setAttribute('d', d));
       parts.slice(1).forEach((pair, i) => pair.forEach((c) => {
         c.setAttribute('cx', spots[i][0].toFixed(1));
         c.setAttribute('cy', spots[i][1].toFixed(1));
