@@ -1133,12 +1133,12 @@
     nose: {
       face: GASP,
       lines: [
-        'boop! noted. filing this under “unexpected input”',
-        [WINK, 'my nose knows when a feature is half-baked'],
-        'that’s… not a CTA button',
-        'sharp nose. sharper instincts. don’t test either',
-        [SHY, 'okay that was actually cute, ngl'],
-        'boop accepted. backlog updated',
+        'that’s my nose. noted.',
+        'okay, nose toucher. I see you.',
+        'bold choice. very bold.',
+        'we don’t do that here. and yet.',
+        'fascinating. what did you expect to happen?',
+        'you and I are going to get along just fine.',
       ],
     },
     eye: {
@@ -1194,6 +1194,11 @@
         [SHY, 'careful, you’ll make me purr. I’m not a cat. probably.'],
         [GIGGLE, 'gentle! there’s a whole roadmap in there'],
         [LOVE, 'head pats > performance reviews'],
+        'processing… processing… still me.',
+        'head pat received. logging it.',
+        'I’m a designer, not a golden retriever. but okay.',
+        'that’s my head. I need that.',
+        'are you done? or is there more?',
       ],
     },
     forehead: {
@@ -1352,42 +1357,42 @@
     {
       face: THINKING,
       lines: [
-        'hmm… is this a usability test?',
-        [CONFUSED, 'so many clicks… A/B testing me?'],
-        'hmm, is this rage-clicking?',
-        'are you measuring my response time?',
-        'hmm, that’s a lot of engagement…',
-        'okay, is this a stress test?',
-        'hmm, logging this as a power-user flow',
-        'are you QA? you’d be great at it',
-        'click count rising… filing a bug against you',
-        'this is not a stress ball, it’s a portfolio',
+        'hey. that’s my hair.',
+        'excuse me?',
+        'interesting choice.',
+        'I noticed that.',
+        'bold.',
+        'okay then.',
+        '…hi.',
+        'noted.',
+        'we’re doing this.',
+        'sure, go ahead.',
       ],
     },
     {
       face: SHY,
       lines: [
-        'okay, engagement is way up',
-        [LOVE, 'you really like me, huh?'],
-        'stop, I’m getting attached',
-        'daily active user: you',
-        'stop it, you’re too sweet',
-        'okay, we’re friends now. it’s official',
-        [PUPPY, 'aww, you keep coming back'],
-        [PLEAD, 'don’t stop… I mean, you can. but don’t.'],
-        [TOUCHED, 'this much attention? my heart is so full'],
+        'still going? okay.',
+        'I’m not stopping you.',
+        'fascinating behavior.',
+        'you know I can see you, right?',
+        'this is a choice you’re making.',
+        'at this point I’m curious too.',
+        'I respect the commitment.',
+        'keep going. see what happens.',
+        'my hair is not a toy. and yet.',
       ],
     },
     {
       face: STARRY,
       lines: [
-        'fine, you win. let’s build something!',
-        'retention: 100%. hi, friend!',
-        'you’re my favourite power user!',
-        'okay, you’re officially a superfan',
-        'you made it to the secret level!',
-        'achievement unlocked: best visitor',
-        'okay, now go read my case studies',
+        'OKAY I SAID WHAT I SAID.',
+        'we are done here.',
+        'I will remember this.',
+        'you absolute gremlin.',
+        'that’s it. that’s the tweet.',
+        'I’m telling everyone.',
+        'worth it? was it worth it?',
       ],
     },
   ];
@@ -1523,6 +1528,21 @@
       [SMUG, 'my commit messages are actual sentences. you’re welcome'],
       'what if we shipped delight before the feature?',
       [SHY, 'hypothetically… what do you think of me so far?'],
+      'okay but are you judging my work or judging me? both is fine',
+      'I can feel you reading this. hi.',
+      'genuine question: why are you hovering here',
+      'I have opinions. many. ask me something.',
+      'this is the part where you scroll down. I’ll wait.',
+      'do you hover over all portfolios or am I special',
+      'I’m not staring. you’re staring.',
+      'the case studies are literally right there. go on.',
+      'I designed that button you’re about to click. you’re welcome.',
+      'nobody ever reads this part. yet here you are.',
+      'I know what you’re thinking. go look at the work.',
+      'hover longer, I dare you',
+      'at this point we’re basically friends',
+      'okay what do you actually want to know',
+      'some people scroll. some people poke. which one are you?',
     ],
   };
 
@@ -1618,7 +1638,8 @@
   } catch (err) {
     said = {};
   }
-  var lastLine = '';
+  var recentLines = [];
+  var RECENT_MAX = 5;
 
   function pickLine(key, step) {
     var text = function (line) {
@@ -1626,24 +1647,26 @@
     };
     var used = said[key] || [];
     var options = step.lines.filter(function (line) {
-      return used.indexOf(text(line)) < 0 && text(line) !== lastLine;
+      return used.indexOf(text(line)) < 0 && recentLines.indexOf(text(line)) < 0;
     });
     if (!options.length) {
       used = [];
       options = step.lines.filter(function (line) {
-        return text(line) !== lastLine;
+        return recentLines.indexOf(text(line)) < 0;
       });
+      if (!options.length) options = step.lines.slice();
     }
     var line = options[Math.floor(Math.random() * options.length)];
-    lastLine = text(line);
-    used.push(lastLine);
+    recentLines.push(text(line));
+    if (recentLines.length > RECENT_MAX) recentLines.shift();
+    used.push(recentLines[recentLines.length - 1] || '');
     said[key] = used;
     try {
       localStorage.setItem(SAID_KEY, JSON.stringify(said));
     } catch (err) {
       // Private mode: she just forgets between visits.
     }
-    return { face: typeof line === 'string' ? step.face : line[0], text: lastLine };
+    return { face: typeof line === 'string' ? step.face : line[0], text: recentLines[recentLines.length - 1] || '' };
   }
 
   // Thoughts that depend on the visitor's own clock: the hour, and whether it
@@ -2418,6 +2441,16 @@
       [LOVE, 'you’re the kind of visitor I make the portfolio for'],
       [SMUG, 'idling with dignity. it’s a skill.'],
       'hmm… what are you thinking about right now?',
+      'still here? the case studies aren’t going anywhere',
+      'I’m not saying click something. I’m just saying.',
+      'you’ve been quiet. I’ve been patient. now what?',
+      'the work section exists. I’m just saying.',
+      'waiting for you to do something interesting',
+      'is this a staring contest? because I will win.',
+      'I’m starting to think you like it here. good.',
+      'at some point one of us has to make a move',
+      'the scroll wheel works, in case you forgot',
+      'I could talk about my work. if you asked.',
     ],
   };
 
