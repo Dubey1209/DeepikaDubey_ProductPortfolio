@@ -3727,6 +3727,8 @@ html.atelier .project-btn {
   font-family: var(--sans) !important;
   font-size: 0.82rem !important;
   box-shadow: none !important;
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 html.atelier .project-btn:hover {
@@ -11265,4 +11267,51 @@ html.atelier .home-title .hd-ring {
 
 @keyframes hd-ring {
   to { opacity: 0; transform: translate(-50%, -50%) scale(5.5); border-width: 0.5px; }
+}
+
+/* CatchFlow — corner ribbon */
+.project-card .cpt-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 20;
+  background: #c49a10;
+  color: #fff8e7;
+  font-family: var(--sans);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.project-card .cpt-ribbon::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff8e7;
+  flex-shrink: 0;
+  animation: cpt-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes cpt-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+body.dark-theme .project-card .cpt-ribbon {
+  background: #e8b800;
+  color: #1a1200;
+}
+
+body.dark-theme .project-card .cpt-ribbon::before {
+  background: #1a1200;
 }
