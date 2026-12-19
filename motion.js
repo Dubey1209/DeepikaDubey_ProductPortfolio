@@ -227,14 +227,25 @@
           });
         }
       }
+      var magRafPending = false;
+      var magLastE = null;
       el.addEventListener('mousemove', function (e) {
-        var r = el.getBoundingClientRect();
-        el.style.setProperty('--mag-x', ((e.clientX - (r.left + r.width / 2)) * strength) + 'px');
-        el.style.setProperty('--mag-y', ((e.clientY - (r.top + r.height / 2)) * strength) + 'px');
-        el.style.setProperty('--spot-x', (e.clientX - r.left) + 'px');
-        el.style.setProperty('--spot-y', (e.clientY - r.top) + 'px');
+        magLastE = e;
+        if (magRafPending) return;
+        magRafPending = true;
+        requestAnimationFrame(function () {
+          magRafPending = false;
+          var ev = magLastE;
+          if (!ev) return;
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mag-x', ((ev.clientX - (r.left + r.width / 2)) * strength) + 'px');
+          el.style.setProperty('--mag-y', ((ev.clientY - (r.top + r.height / 2)) * strength) + 'px');
+          el.style.setProperty('--spot-x', (ev.clientX - r.left) + 'px');
+          el.style.setProperty('--spot-y', (ev.clientY - r.top) + 'px');
+        });
       });
       el.addEventListener('mouseleave', function () {
+        magLastE = null;
         el.style.setProperty('--mag-x', '0px');
         el.style.setProperty('--mag-y', '0px');
       });
@@ -285,11 +296,21 @@
       var card = spot.parentElement;
       if (!card || card.dataset.fxGlow) return;
       card.dataset.fxGlow = '1';
+      var spotRafPending = false;
+      var spotLastE = null;
       card.addEventListener('pointermove', function (e) {
         if (e.pointerType !== 'mouse') return;
-        var r = card.getBoundingClientRect();
-        card.style.setProperty('--glow-x', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--glow-y', (e.clientY - r.top) + 'px');
+        spotLastE = e;
+        if (spotRafPending) return;
+        spotRafPending = true;
+        requestAnimationFrame(function () {
+          spotRafPending = false;
+          var ev = spotLastE;
+          if (!ev) return;
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--glow-x', (ev.clientX - r.left) + 'px');
+          card.style.setProperty('--glow-y', (ev.clientY - r.top) + 'px');
+        });
       });
     });
 

@@ -27,15 +27,6 @@ html.lenis.lenis-smooth {
   z-index: 1;
 }
 
-html.has-fx-motion .case-studies-section,
-html.has-fx-motion .projects-section,
-html.has-fx-motion .skills-section,
-html.has-fx-motion .education-section,
-html.has-fx-motion .fun-facts-section,
-html.has-fx-motion .contact-section {
-  content-visibility: visible !important;
-}
-
 /* —— Cursor —— */
 .fx-cursor {
   position: fixed;
@@ -139,20 +130,21 @@ html.has-fx-cursor.fx-press .fx-orbit {
 }
 
 /* The warm glow that trails a beat behind the sparkle; over a card it
-   becomes the "view" disc. Sized rather than scaled: GSAP owns this
-   element's transform and folds a CSS `scale` into it, which left the layer
-   stuck at zero. */
+   becomes the "view" disc. GSAP owns this element's transform (x/y), so
+   size changes use the independent `scale` property rather than width,
+   height, margin, or transform: scale(). Layout stays at the largest
+   state (84px, centred with margin -42px); the resting 56px look is
+   scale(56/84). */
 .fx-cursor-ball {
-  width: 56px;
-  height: 56px;
-  margin: -28px 0 0 -28px;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
   border-radius: 50%;
   background: radial-gradient(circle, color-mix(in srgb, var(--spin, #c45c26) 26%, transparent) 0%, transparent 68%);
   opacity: 0;
+  scale: 0.6666667;
   will-change: transform;
-  transition: width 0.55s var(--ease-out),
-    height 0.55s var(--ease-out),
-    margin 0.55s var(--ease-out),
+  transition: scale 0.55s var(--ease-out),
     opacity 0.3s ease;
 }
 
@@ -161,9 +153,7 @@ html.has-fx-cursor.fx-on .fx-cursor-ball {
 }
 
 html.has-fx-cursor.fx-pointer .fx-cursor-ball {
-  width: 84px;
-  height: 84px;
-  margin: -42px 0 0 -42px;
+  scale: 1;
 }
 
 html.has-fx-cursor.fx-text .fx-cursor-ball {
@@ -322,7 +312,6 @@ html.atelier .fx-fill::before {
   height: 100%;
   background: var(--ink);
   border-radius: 999px;
-  transition: top 0.45s var(--ease-out);
   z-index: 0;
   pointer-events: none;
 }
@@ -666,9 +655,7 @@ html.atelier .atelier-skill-card:hover .fx-spot {
 }
 
 html.has-fx-cursor.fx-on.fx-view .fx-cursor-ball {
-  width: 84px;
-  height: 84px;
-  margin: -42px 0 0 -42px;
+  scale: 1;
   background: var(--ink);
   opacity: 1;
   mix-blend-mode: normal;

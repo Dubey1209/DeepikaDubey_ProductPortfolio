@@ -108,6 +108,7 @@
   if (!layerA || !layerB) return;
 
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lastPointerMove = 0;
 
   var BLINK = 0;
   var WINK = 1;
@@ -796,6 +797,7 @@
   }
 
   function wakeSpring() {
+    lastPointerMove = Date.now();
     if (reducedMotion || springOn) return;
     springOn = true;
     lastT = 0;
@@ -823,9 +825,19 @@
   }
 
   function stepSpring(t) {
+    var SPRING_IDLE_THRESHOLD = 0.05;
+    var pointerIdle = Date.now() - lastPointerMove > 2000;
+    var isSettled = (
+      Math.abs(vel.x) < SPRING_IDLE_THRESHOLD &&
+      Math.abs(vel.y) < SPRING_IDLE_THRESHOLD &&
+      Math.abs(pos.x - target.x) < SPRING_IDLE_THRESHOLD &&
+      Math.abs(pos.y - target.y) < SPRING_IDLE_THRESHOLD
+    );
     var dt = lastT ? Math.min(0.034, (t - lastT) / 1000) : 0.016;
     lastT = t;
-    var drift = sway(t);
+    // Idle: drop the breath/sway so the spring can actually settle and the
+    // rAF loop can stop. While the pointer is active, sway stays on.
+    var drift = pointerIdle ? { x: 0, y: 0 } : sway(t);
     ['x', 'y'].forEach(function (k) {
       var force = STIFFNESS * (target[k] + drift[k] - pos[k]) - DAMPING * vel[k];
       vel[k] += force * dt;
@@ -858,6 +870,16 @@
     var lean = Math.abs(tilt) < TILT_DEAD ? 0 : tilt - Math.sign(tilt) * TILT_DEAD;
     setLean(px, py, lean);
     swingEarrings(dt, lean);
+    isSettled = (
+      Math.abs(vel.x) < SPRING_IDLE_THRESHOLD &&
+      Math.abs(vel.y) < SPRING_IDLE_THRESHOLD &&
+      Math.abs(pos.x - target.x) < SPRING_IDLE_THRESHOLD &&
+      Math.abs(pos.y - target.y) < SPRING_IDLE_THRESHOLD
+    );
+    if (isSettled && Date.now() - lastPointerMove > 2000) {
+      springOn = false;
+      return;
+    }
     requestAnimationFrame(stepSpring);
   }
 
@@ -2128,6 +2150,7 @@
   }
 
   el.addEventListener('pointermove', function (e) {
+    lastPointerMove = Date.now();
     if (e.pointerType === 'mouse') waitToMuse();
   });
   el.addEventListener('pointerdown', function () {
@@ -2396,6 +2419,7 @@
   window.addEventListener(
     'pointermove',
     function (e) {
+      lastPointerMove = Date.now();
       pointer = { x: e.clientX, y: e.clientY };
       queueAim();
       // A finger lifts off the glass; there is no cursor left to watch.

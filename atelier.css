@@ -1110,7 +1110,7 @@ html.atelier .atelier-mascot-layer {
   /* Kept on their own layers for good. Promoted only while a fade ran, the
      picture was redrawn a different way at the start and end of every fade
      and visibly shimmered. */
-  will-change: opacity, transform;
+  will-change: opacity;
   -webkit-mask-image: linear-gradient(to bottom, #000 97%, rgba(0, 0, 0, 0.55) 98.6%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 97%, rgba(0, 0, 0, 0.55) 98.6%, transparent 100%);
 }
