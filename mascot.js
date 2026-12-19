@@ -291,6 +291,7 @@
     this.z = z;
     this.key = key;
     this.running = null;
+    this._hiding = false;
     layers.forEach(function (layer, i) {
       layer.style.opacity = key && i === 0 ? '1' : '0';
     });
@@ -298,6 +299,7 @@
 
   // Stop the running fade where it is, keeping what is on screen.
   Pair.prototype.freeze = function () {
+    this._hiding = false;
     var running = this.running;
     if (!running) return;
     this.running = null;
@@ -322,6 +324,11 @@
       if (layer === self.front && self.key) return;
       if (!incoming || +layer.style.opacity < +incoming.style.opacity) incoming = layer;
     });
+    // A fourth overlapping show can land on a layer that is still visible.
+    // Snap that layer to 0 before painting so the old face is not replaced in place.
+    if (incoming && (+incoming.style.opacity || 0) > 0.05) {
+      incoming.style.opacity = '0';
+    }
     var previous = this.key ? this.front : null;
     this.front = incoming;
     this.key = key;
@@ -335,8 +342,10 @@
   };
 
   Pair.prototype.hide = function (ms) {
+    if (this._hiding) return;
     this.freeze();
     if (!this.key) return;
+    this._hiding = true;
     this.key = '';
     this.fade(null, ms);
   };
@@ -383,12 +392,18 @@
       }));
     });
 
-    if (!anims.length) return;
+    if (!anims.length) {
+      this._hiding = false;
+      return;
+    }
 
     var self = this;
     this.running = anims;
     Promise.all(anims.map(function (a) { return a.finished; })).then(function () {
-      if (self.running === anims) self.running = null;
+      if (self.running === anims) {
+        self.running = null;
+        self._hiding = false;
+      }
     }, function () {});
   };
 
@@ -473,7 +488,7 @@
     // reaction would mean swapping the whole drawing to face front and then
     // the face on top: two picture changes for one feeling.
     if (!force && (cursorAside() || (index !== BLINK && wantLook !== CENTRE))) {
-      if (reacting >= 0) endReaction(LET_GO_MS);
+      if (faceBusy()) endReaction(LET_GO_MS);
       if (index !== BLINK) heldReaction(index, ms);
       return;
     }
@@ -504,6 +519,8 @@
     body.show('look', CENTRE, TO_FRONT_MS);
     if (turning) {
       faceDelay = setTimeout(function () {
+        faceDelay = 0;
+        if (!visible || reacting !== index) return;
         face.show('react', index, faceIn);
       }, TO_FRONT_MS * 0.7);
     } else {
@@ -571,12 +588,17 @@
   var BLINK_GAP_MS = 2600;
   var lastBlinkAt = 0;
   var blinkBusyUntil = 0;
+  var BLINK_REACTING = -99;
+
+  function faceBusy() {
+    return reacting >= 0 || reacting === BLINK_REACTING;
+  }
 
   // Returns whether she blinked.
   function blink(second) {
     var t = now();
     if (t < blinkBusyUntil || (second !== true && t - lastBlinkAt < BLINK_GAP_MS)) return false;
-    if (!visible || reacting >= 0 || body.running || body.key !== 'look:' + lookIndex) return false;
+    if (!visible || faceBusy() || body.running || body.key !== 'look:' + lookIndex) return false;
     var front = lookIndex === CENTRE;
     if (!front && (!document.documentElement.classList.contains('has-reactions') || typeof lids.animate !== 'function')) return false;
     var happy = front && second !== true && Math.random() < HAPPY_BLINK;
@@ -584,10 +606,15 @@
     blinkBusyUntil = t + (happy ? HAPPY_MS[1] + HAPPY_MS[2] : BLINK_TOTAL_MS) + 80;
     // The head dips a touch as the lids fall, the way a soft blink does.
     nudge(0, 0.06);
+    var prevReacting = reacting;
+    reacting = BLINK_REACTING;
     if (front) {
       face.show('react', happy ? GIGGLE : BLINK, happy ? HAPPY_MS[0] : LID_DOWN_MS);
     setTimeout(function () {
-        if (reacting < 0) face.hide(happy ? HAPPY_MS[2] : LID_UP_MS);
+        if (reacting === BLINK_REACTING) {
+          face.hide(happy ? HAPPY_MS[2] : LID_UP_MS);
+          reacting = prevReacting;
+        }
       }, happy ? HAPPY_MS[1] : LID_DOWN_MS + LID_REST_MS);
       return true;
     }
@@ -608,6 +635,9 @@
       ],
       { duration: total }
     );
+    setTimeout(function () {
+      if (reacting === BLINK_REACTING) reacting = prevReacting;
+    }, total);
     return true;
   }
 
@@ -666,7 +696,7 @@
     // The rest of a moment goes too: its next beat brought the face back
     // after she had turned away.
     // Waking from a nap holds too: the move that wakes her points elsewhere.
-    if (reacting >= 0 && reacting !== ANGRY && now() >= holdFaceUntil && index !== CENTRE && pointer) {
+    if (faceBusy() && reacting !== ANGRY && now() >= holdFaceUntil && index !== CENTRE && pointer) {
       momentTimers.forEach(clearTimeout);
       momentTimers = [];
       endReaction(LET_GO_MS);
@@ -686,7 +716,7 @@
     var turnX = across ? Math.sign(dc) : dc;
     var turnY = across ? Math.sign(dr) : dr;
     lookIndex = (r + turnY) * 3 + c + turnX;
-    if (reacting < 0) {
+    if (!faceBusy()) {
       // A glance doesn't cut short an expression still fading off her.
       var easing = letGoUntil - Date.now();
       body.show('look', lookIndex, Math.max(across ? STEP_MS : TURN_MS, easing));
@@ -736,7 +766,7 @@
       faceSince = 0;
     } else if (!faceSince) {
       faceSince = now();
-    } else if (now() - faceSince > 1400 && reacting < 0) {
+    } else if (now() - faceSince > 1400 && !faceBusy()) {
       react(SHY, 2600, true);
       faceSince = now() + 4000;
     }
@@ -2032,7 +2062,7 @@
   var lastGreet = 0;
 
   el.addEventListener('pointerenter', function () {
-    if (now() - lastGreet < 15000 || reacting >= 0) return;
+    if (now() - lastGreet < 15000 || faceBusy()) return;
     lastGreet = now();
     react(Math.random() < 0.3 ? EXCITED : GRIN, 1900, true);
   });
@@ -2045,7 +2075,7 @@
   function waitToMuse() {
     clearTimeout(museTimer);
     museTimer = setTimeout(function () {
-      if (reacting >= 0 || now() - lastMuse < 20000 || now() - lastPokeAt < 4000) return;
+      if (faceBusy() || now() - lastMuse < 20000 || now() - lastPokeAt < 4000) return;
       lastMuse = now();
       var line = pickThought('muse', MUSINGS);
       var hold = holdFor(line.text);
@@ -2067,6 +2097,7 @@
   // Tickle: the pointer reversing direction quickly several times over her.
   var reversals = [];
   var lastDir = 0;
+  var tickleCooldown = 0;
 
   el.addEventListener('pointermove', function (e) {
     if (Math.abs(e.movementX) < 6) return;
@@ -2080,6 +2111,8 @@
     reversals.push(t);
     if (reversals.length >= 5) {
       reversals = [];
+      if (t < tickleCooldown || faceBusy()) return;
+      tickleCooldown = t + 600;
       react(Math.random() < 0.5 ? LAUGH : GIGGLE, 1900, true);
     }
   });
@@ -2170,7 +2203,7 @@
     if (!key) return;
     // A short dwell, so sweeping across the nav does not set off every link.
     guideTimer = setTimeout(function () {
-      if (!visible || reacting >= 0 || now() - (guideSaid[key] || 0) < 6000) return;
+      if (!visible || faceBusy() || now() - (guideSaid[key] || 0) < 6000) return;
       guideSaid[key] = now();
       var line = pickLine('guide:' + key, { face: -1, lines: GUIDE[key] });
       say(line.text, holdFor(line.text));
@@ -2274,7 +2307,7 @@
   var WELCOME_BACK = { face: GRIN, lines: ['oh, you’re back!', [PUPPY, 'missed you. kidding. a little'], [WINK, 'welcome back! I kept your seat warm'], 'hey! I knew you’d come back', [SMUG, 'other tab was boring, right?'], [GRIN, 'back already? the bounce rate thanks you'], [SHY, 'oh. it’s you. hi. I mean… welcome back'], 'back already? I was hoping you would be', [WINK, 'you came back. this is my favourite plot twist'], [LOVE, 'returning visitor energy: the rarest and best kind']] };
 
   document.addEventListener('copy', function () {
-    if (!visible || reacting >= 0) return;
+    if (!visible || faceBusy()) return;
     var line = pickLine('copy', COPIED);
     var hold = holdFor(line.text);
     react(line.face, hold);
@@ -2294,7 +2327,7 @@
     document.title = pageTitle;
     if (!visible || now() - leftAt < 4000) return;
         setTimeout(function () {
-      if (reacting >= 0) return;
+      if (faceBusy()) return;
       // After a guilt trip, coming back gets a touched smile.
       var missed = now() - lastGuilt < 10 * 60000 || Math.random() < 0.25;
       var line = missed ? pickLine('returned', HAPPY_RETURN) : pickLine('back', WELCOME_BACK);
@@ -2400,7 +2433,7 @@
   // Turns her head herself, as a cursor would, so the gaze and the lean stay
   // in step with the frames.
   function gazeTo(index) {
-    if (reacting >= 0 || !idling) return;
+    if (faceBusy() || !idling) return;
     col = index % 3;
     row = Math.floor(index / 3);
     wantLook = index;
@@ -2605,7 +2638,7 @@
   var lastGuilt = 0;
   function guiltTrip() {
     if (!visible || asleep || now() - lastGuilt < 45000 || now() - lastPokeAt < 3000) return;
-    if (reacting >= 0 && reacting !== BLINK) return;
+    if (faceBusy() && reacting !== BLINK) return;
     lastGuilt = now();
     momentTimers.forEach(clearTimeout);
     momentTimers = [];
@@ -2690,6 +2723,7 @@
 
   function wakeUp() {
     asleep = false;
+    if (visible) scheduleIdle();
     clearTimeout(snoreTimer);
     el.classList.remove('is-asleep');
     var line = pickLine('woke', WOKE);
@@ -2707,7 +2741,7 @@
   function idleTick() {
     var quiet = now() - lastActive;
     if (asleep) return;
-    if (!visible || reacting >= 0 || bubble.classList.contains('is-in') || quiet < IDLE_AFTER) {
+    if (!visible || faceBusy() || bubble.classList.contains('is-in') || quiet < IDLE_AFTER) {
       scheduleIdle();
       return;
     }
@@ -2744,7 +2778,7 @@
     if (!idling) return;
     idling = false;
     clearIdleSteps();
-    if (reacting >= 0 && reactAuto) {
+    if (faceBusy() && reactAuto) {
       momentTimers.forEach(clearTimeout);
       momentTimers = [];
       endReaction();
@@ -2881,11 +2915,29 @@
     clearTimeout(snoreTimer);
     clearTimeout(wokeTimer);
     clearTimeout(reactTimer);
+    clearTimeout(faceDelay);
+    faceDelay = 0;
+    clearTimeout(blushTimer);
+    blushTimer = 0;
+    el.classList.remove('is-blushing');
     clearTimeout(bubbleTimer);
     momentTimers.forEach(clearTimeout);
     momentTimers = [];
     clearIdleSteps();
     idling = false;
+    if (faceBusy() || face.key || face._hiding) {
+      reacting = -1;
+      reactAuto = false;
+      face.freeze();
+      face.key = '';
+      face.layers.forEach(function (layer) {
+        layer.style.opacity = '0';
+      });
+    }
+    if (asleep) {
+      asleep = false;
+      el.classList.remove('is-asleep');
+    }
   }
 
   // The first time she is seen in a visit, once the page has finished its
@@ -3115,7 +3167,7 @@
     }
     clearTimeout(greetTimer);
     greetTimer = setTimeout(function () {
-      if (!visible || reacting >= 0 || now() - lastPokeAt < 4000) return;
+      if (!visible || faceBusy() || now() - lastPokeAt < 4000) return;
       markGreeted();
       var line = pickLine('greet', GREETINGS);
       var hold = holdFor(line.text);
