@@ -20,6 +20,7 @@ html.lenis.lenis-smooth {
   transform-origin: left center;
   pointer-events: none;
   background: var(--spin, #c45c26);
+  will-change: transform;
 }
 
 #site-shell {
@@ -48,6 +49,7 @@ html.lenis.lenis-smooth {
   color: var(--spin, #c45c26);
   opacity: 0;
   transition: opacity 0.2s ease;
+  will-change: transform;
 }
 
 .fx-cursor-dot svg {
@@ -443,9 +445,9 @@ html.has-scroll-cinema .fx-footer-mark span {
 }
 
 @keyframes fxScan {
-  0% { top: 8%; opacity: 0; }
+  0% { transform: translateY(8%); opacity: 0; }
   18% { opacity: 1; }
-  100% { top: 92%; opacity: 0; }
+  100% { transform: translateY(92%); opacity: 0; }
 }
 
 @keyframes fxIconSpin {
@@ -534,11 +536,18 @@ html.atelier .atelier-skill-card:hover .fx-shine::after {
   left: 6%;
   right: 6%;
   top: 0;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, var(--spin), transparent);
+  height: 100%;
   opacity: 0;
   pointer-events: none;
   z-index: 5;
+  transform: translateY(0);
+}
+
+.fx-scan::after {
+  content: "";
+  display: block;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--spin), transparent);
 }
 
 #technical-projects .project-card:hover .fx-scan {

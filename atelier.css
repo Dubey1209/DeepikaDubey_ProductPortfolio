@@ -406,7 +406,8 @@ html.atelier .case-study-title {
 html.atelier .navbar {
   background: color-mix(in srgb, var(--paper) 78%, #fff) !important;
   border-bottom: 1px solid var(--line) !important;
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: none !important;
 }
 
@@ -1874,17 +1875,15 @@ html.atelier .atelier-mascot-bubble.is-in .atelier-mascot-puff.is-near {
 
 html.atelier .atelier-mascot-word {
   display: inline-block;
-  transition:
-    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.45s ease;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.25s ease, transform 0.25s ease;
   transition-delay: calc(var(--i, 0) * 60ms + 80ms);
 }
 
 html.atelier .atelier-mascot-word.is-pre {
   opacity: 0;
-  transform: translateY(0.5em);
-  filter: blur(3px);
+  transform: translateY(4px);
   transition: none;
 }
 
@@ -1924,7 +1923,6 @@ html.atelier .atelier-mascot-word.is-pre {
   html.atelier .atelier-mascot-word,
   html.atelier .atelier-mascot-word.is-pre {
     transform: none;
-    filter: none;
     transition: opacity 0.2s linear;
   }
 
@@ -4771,6 +4769,20 @@ html.atelier .lock-sun {
     0 0 0.35rem 0.1rem #fff4c4,
     0 0 1rem 0.3rem color-mix(in srgb, #ffc94d 60%, transparent),
     0 0 1.8rem 0.6rem color-mix(in srgb, #ffb03a 22%, transparent);
+}
+
+html.atelier .lock-sun::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow:
+    0 0 0.45rem 0.15rem #fff4c4,
+    0 0 1.2rem 0.4rem color-mix(in srgb, #ffc94d 68%, transparent),
+    0 0 2.1rem 0.8rem color-mix(in srgb, #ffb03a 20%, transparent);
+  opacity: 0.5;
+  will-change: opacity, transform;
   animation: lockSun 4s ease-in-out infinite alternate;
 }
 
@@ -4788,12 +4800,8 @@ html.atelier .lock-sun::before {
 }
 
 @keyframes lockSun {
-  to {
-    box-shadow:
-      0 0 0.45rem 0.15rem #fff4c4,
-      0 0 1.2rem 0.4rem color-mix(in srgb, #ffc94d 68%, transparent),
-      0 0 2.1rem 0.8rem color-mix(in srgb, #ffb03a 20%, transparent);
-  }
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 
 @keyframes lockRays {
@@ -6969,6 +6977,10 @@ html.atelier .case-reader-sheet {
   border-bottom: 0;
   border-radius: 26px 26px 0 0;
   box-shadow: 0 -24px 70px rgba(0, 0, 0, 0.3);
+}
+
+html.atelier .case-reader[open] .case-reader-sheet,
+html.atelier .case-reader.is-dragging .case-reader-sheet {
   will-change: transform;
 }
 
@@ -7076,12 +7088,13 @@ html.atelier body.dark-theme .case-reader[data-kind="figma"] .case-reader-stamp 
 
 /* A live site breathes. */
 html.atelier .case-reader[data-kind="site"] .case-reader-stamp::before {
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--tag) 55%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--tag) 55%, transparent);
   animation: case-reader-live 1.8s ease-out infinite;
 }
 
 @keyframes case-reader-live {
-  70%, 100% { box-shadow: 0 0 0 6px transparent; }
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
 }
 
 html.atelier .case-reader-stamp.is-stamped {
@@ -8370,7 +8383,6 @@ html.atelier .case-reel-track {
   display: flex;
   gap: 1rem;
   width: max-content;
-  will-change: transform;
 }
 
 html.atelier .cr {
@@ -8894,21 +8906,17 @@ html.atelier .cr-live {
 }
 
 html.atelier .cr--code:hover .cr-live {
+  box-shadow: 0 0 0 6px rgba(40, 200, 64, 0.55);
   animation: cr-pulse 1.6s ease-out infinite;
 }
 
 @keyframes cr-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(40, 200, 64, 0.5); }
-  70%, 100% { box-shadow: 0 0 0 5px rgba(40, 200, 64, 0); }
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
 }
 
 html.atelier .case-reel--frame .case-reel-row {
   padding: 10px 0 26px;
-}
-
-@keyframes cr-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(40, 200, 64, 0.55); }
-  70%, 100% { box-shadow: 0 0 0 6px rgba(40, 200, 64, 0); }
 }
 
 @media (max-width: 600px) {
@@ -9180,13 +9188,13 @@ html.atelier .atelier-exp-item--now .atelier-exp-year::after {
   height: 0.45rem;
   border-radius: 50%;
   background: var(--spin);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--spin) 45%, transparent);
+  box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--spin) 45%, transparent);
   animation: expLive 2.2s ease-out infinite;
 }
 
 @keyframes expLive {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--spin) 45%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 0.5rem transparent; }
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }
 
 html.atelier .atelier-exp-item.is-open .atelier-exp-paper {
@@ -9212,7 +9220,7 @@ html.atelier .atelier-exp-item.is-open .atelier-exp-tags { animation-delay: 0.36
 }
 
 html.atelier .atelier-exp-body li {
-  transition: padding-left 0.3s var(--ease-out);
+  transition: transform 0.2s ease;
 }
 
 html.atelier .atelier-exp-body li::before {
@@ -9225,7 +9233,7 @@ html.atelier .atelier-exp-body li::before {
 }
 
 html.atelier .atelier-exp-body li:hover {
-  padding-left: 1.35rem;
+  transform: translateX(0.3rem);
 }
 
 html.atelier .atelier-exp-body li:hover::before {
@@ -9328,12 +9336,13 @@ html.atelier .atelier-exp-tags li:hover {
 
 html.atelier .atelier-exp-item--now .atelier-exp-year::after {
   background: var(--brand);
+  box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--brand) 45%, transparent);
   animation-name: expLiveBrand;
 }
 
 @keyframes expLiveBrand {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 45%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 0.5rem transparent; }
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }
 
 html.atelier .atelier-exp-mark[data-href] {
